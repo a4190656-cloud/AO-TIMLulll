@@ -21521,5 +21521,346 @@ window.mntaOnBack = function () {
   }
 })();
 </script>
+
+<!-- ✦ MNTA+ Billing Infrastructure (DORMANT: enabled=false until launch) ✦ -->
+<style id="mnta-billing-css">
+  #mnta-paywall-ov{
+    position:fixed;inset:0;z-index:9995;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(2,6,18,0.74);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    opacity:0;transition:opacity .24s ease;direction:rtl;
+    font-family:'Heebo','Assistant',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  }
+  #mnta-paywall-ov.open{opacity:1}
+  .mpw-sheet{
+    width:100%;max-width:480px;max-height:91vh;display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(180deg,#0D1528 0%,#060A14 100%);
+    border:1px solid rgba(255,255,255,0.10);border-bottom:none;border-radius:28px 28px 0 0;
+    box-shadow:0 -22px 68px rgba(0,0,0,0.72);
+    transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1.08,.36,1);
+  }
+  #mnta-paywall-ov.open .mpw-sheet{transform:translateY(0)}
+  .mpw-head{padding:0 20px 14px;position:relative;border-bottom:1px solid rgba(255,255,255,0.07)}
+  .mpw-head::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.55),rgba(52,211,153,0.55),transparent)}
+  .mpw-drag{width:36px;height:4px;border-radius:999px;background:rgba(255,255,255,0.14);margin:12px auto 12px}
+  .mpw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .mpw-badge{
+    display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;margin-bottom:6px;
+    font-size:11px;font-weight:700;color:#34D399;background:rgba(52,211,153,0.11);border:1px solid rgba(52,211,153,0.25);
+  }
+  .mpw-title{font-size:20px;font-weight:800;color:#F8FAFC;letter-spacing:-0.3px;line-height:1.25}
+  .mpw-sub{font-size:12.5px;color:rgba(226,232,240,0.56);margin-top:4px;line-height:1.4}
+  .mpw-x{
+    width:32px;height:32px;border-radius:10px;flex-shrink:0;cursor:pointer;
+    border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);
+    color:rgba(226,232,240,0.55);display:flex;align-items:center;justify-content:center;
+  }
+  .mpw-body{padding:16px 18px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+
+  .mpw-perks{display:flex;flex-direction:column;gap:9px;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07)}
+  .mpw-perk{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#E2E8F0}
+  .mpw-perk-ic{
+    width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(52,211,153,0.13);border:1px solid rgba(52,211,153,0.28);color:#34D399;
+  }
+
+  .mpw-plans{display:flex;flex-direction:column;gap:9px}
+  .mpw-plan{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 15px;border-radius:16px;cursor:pointer;text-align:right;font-family:inherit;width:100%;
+    background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.09);transition:all .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mpw-plan.sel{
+    background:linear-gradient(145deg,rgba(16,185,129,0.12),rgba(56,189,248,0.07));
+    border-color:#34D399;box-shadow:0 6px 22px rgba(52,211,153,0.14);
+  }
+  .mpw-plan-tag{
+    position:absolute;top:-9px;left:14px;padding:2px 9px;border-radius:999px;
+    font-size:10px;font-weight:800;color:#041A12;background:linear-gradient(135deg,#34D399,#2DD4BF);
+  }
+  .mpw-plan-l{display:flex;align-items:center;gap:10px}
+  .mpw-radio{
+    width:18px;height:18px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(226,232,240,0.3);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .mpw-plan.sel .mpw-radio{border-color:#34D399;background:rgba(52,211,153,0.18)}
+  .mpw-plan.sel .mpw-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#34D399}
+  .mpw-plan-name{font-size:14px;font-weight:700;color:#F8FAFC}
+  .mpw-plan-sub{font-size:11.5px;color:rgba(226,232,240,0.52);margin-top:1px}
+  .mpw-plan-price{text-align:left;font-variant-numeric:tabular-nums}
+  .mpw-plan-price b{font-size:17px;font-weight:800;color:#F8FAFC;display:block;line-height:1.1}
+  .mpw-plan-price small{font-size:10.5px;color:rgba(226,232,240,0.50)}
+
+  .mpw-cta{
+    width:100%;padding:14px 18px;border:none;border-radius:15px;cursor:pointer;font-family:inherit;
+    font-size:15px;font-weight:800;color:#041A12;
+    background:linear-gradient(135deg,#34D399,#2DD4BF);
+    box-shadow:0 8px 24px rgba(52,211,153,0.30);transition:transform .15s;
+  }
+  .mpw-cta:active{transform:scale(0.98)}
+  .mpw-foot{text-align:center;font-size:11px;color:rgba(226,232,240,0.45);line-height:1.45}
+  .mpw-play-note{
+    padding:12px 14px;border-radius:14px;font-size:12px;line-height:1.5;color:rgba(226,232,240,0.75);
+    background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);text-align:center;
+  }
+
+  /* Light Mode */
+  body.theme-light #mnta-paywall-ov{background:rgba(15,23,42,0.36)}
+  body.theme-light .mpw-sheet{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border-color:rgba(15,23,42,0.08);box-shadow:0 -18px 54px rgba(15,23,42,0.16)}
+  body.theme-light .mpw-head{border-bottom-color:rgba(15,23,42,0.07)}
+  body.theme-light .mpw-drag{background:rgba(15,23,42,0.14)}
+  body.theme-light .mpw-badge{color:#059669;background:rgba(5,150,105,0.08);border-color:rgba(5,150,105,0.22)}
+  body.theme-light .mpw-title{color:#0F172A}
+  body.theme-light .mpw-sub{color:rgba(15,23,42,0.56)}
+  body.theme-light .mpw-x{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.09);color:rgba(15,23,42,0.55)}
+  body.theme-light .mpw-perks{background:#FFFFFF;border-color:rgba(15,23,42,0.08)}
+  body.theme-light .mpw-perk{color:#1E293B}
+  body.theme-light .mpw-perk-ic{background:rgba(5,150,105,0.09);border-color:rgba(5,150,105,0.22);color:#059669}
+  body.theme-light .mpw-plan{background:#FFFFFF;border-color:rgba(15,23,42,0.10)}
+  body.theme-light .mpw-plan.sel{background:linear-gradient(145deg,rgba(16,185,129,0.07),rgba(2,132,199,0.04));border-color:#059669}
+  body.theme-light .mpw-plan-tag{color:#FFFFFF;background:linear-gradient(135deg,#059669,#0D9488)}
+  body.theme-light .mpw-plan-name, body.theme-light .mpw-plan-price b{color:#0F172A}
+  body.theme-light .mpw-plan-sub, body.theme-light .mpw-plan-price small{color:rgba(15,23,42,0.54)}
+  body.theme-light .mpw-cta{color:#FFFFFF;background:linear-gradient(135deg,#059669,#0D9488);box-shadow:0 8px 22px rgba(5,150,105,0.22)}
+  body.theme-light .mpw-foot{color:rgba(15,23,42,0.48)}
+</style>
+
+<script id="mnta-billing-js">
+(function(){
+  'use strict';
+
+  /* MASTER DEFAULT: OFF! Nothing is gated until Firestore config/billing.enabled === true */
+  var STATE = {
+    cfg: {
+      enabled: false,
+      trialDays: 14,
+      checkoutBaseUrl: '',
+      prices: {
+        pro_yearly:     { ils: 179, sub: '₪14.90 לחודש · חודשיים חינם', name: 'מנטה+ פרו שנתי', tag: 'הכי משתלם' },
+        pro_monthly:    { ils: 19,  sub: 'ביטול בקליק בכל רגע', name: 'מנטה+ פרו חודשי' },
+        family_monthly: { ils: 29,  sub: 'עד 3 מספרים על אותו תקציב', name: 'מסלול משפחתי' }
+      }
+    },
+    sub: null,
+    vipFree: false,
+    selectedPlan: 'pro_yearly'
+  };
+
+  function isPlayWebView(){
+    return !!(window.flutter_inappwebview || /wv\)|MntaAndroidApp/i.test(navigator.userAgent || ''));
+  }
+
+  function isPreviewMode(){
+    try { return new URLSearchParams(location.search).get('billing_preview') === '1'; } catch(e){ return false; }
+  }
+
+  function isProActive(){
+    if(STATE.vipFree) return true;
+    var s = STATE.sub;
+    if(!s) return false;
+    var now = Date.now();
+    if(s.status === 'active' && (!s.renewsAt || new Date(s.renewsAt).getTime() > now)) return true;
+    if(s.status === 'grace' && s.graceUntil && new Date(s.graceUntil).getTime() > now) return true;
+    return false;
+  }
+
+  function canUse(feature){
+    /* Dormant kill-switch: ALWAYS allowed while billing is disabled */
+    if(!STATE.cfg.enabled) return true;
+    if(isProActive()) return true;
+    var FREE_FEATURES = { manual_tx: true, dashboard: true, categories: true, maaser_basic: true };
+    return !!FREE_FEATURES[feature];
+  }
+
+  var CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  function closePaywall(){
+    var ov = document.getElementById('mnta-paywall-ov');
+    if(!ov) return;
+    ov.classList.remove('open');
+    setTimeout(function(){ if(ov.parentNode) ov.remove(); }, 280);
+  }
+
+  function openPaywall(opts){
+    opts = opts || {};
+    var ex = document.getElementById('mnta-paywall-ov');
+    if(ex) ex.remove();
+
+    var inPlay = isPlayWebView();
+    var p = STATE.cfg.prices;
+    var ov = document.createElement('div');
+    ov.id = 'mnta-paywall-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+
+    var plansHtml = ['pro_yearly', 'pro_monthly', 'family_monthly'].map(function(id){
+      var item = p[id];
+      var sel = STATE.selectedPlan === id ? ' sel' : '';
+      return '<button type="button" class="mpw-plan' + sel + '" data-mpw-plan="' + id + '">' +
+        (item.tag ? '<span class="mpw-plan-tag">' + item.tag + '</span>' : '') +
+        '<div class="mpw-plan-l">' +
+          '<span class="mpw-radio"></span>' +
+          '<div><div class="mpw-plan-name">' + item.name + '</div><div class="mpw-plan-sub">' + item.sub + '</div></div>' +
+        '</div>' +
+        '<div class="mpw-plan-price"><b>₪' + item.ils + '</b><small>' + (id === 'pro_yearly' ? 'לשנה' : 'לחודש') + '</small></div>' +
+      '</button>';
+    }).join('');
+
+    var actionBlock = inPlay
+      ? '<div class="mpw-play-note">ניהול ושדרוג המנוי זמינים דרך חשבון מנטה+ באתר או דרך בוט הוואטסאפ. המנוי מסתנכרן אוטומטית לאפליקציה.</div>'
+      : '<button type="button" id="mpw-checkout-btn" class="mpw-cta">המשך לתשלום מאובטח (ביט / אשראי)</button>' +
+        '<div class="mpw-foot">ללא התחייבות · ביטול בקליק בכל רגע · האפליקציה הבסיסית נשארת חינם לתמיד</div>';
+
+    ov.innerHTML =
+      '<div class="mpw-sheet">' +
+        '<div class="mpw-head">' +
+          '<div class="mpw-drag"></div>' +
+          '<div class="mpw-top">' +
+            '<div>' +
+              '<div class="mpw-badge">MNTA+ PRO</div>' +
+              '<div class="mpw-title">שדרג למנטה+ פרו</div>' +
+              '<div class="mpw-sub">' + (opts.reason || 'הבוט, הייבוא מהבנק וסריקת הקבלות — בלי הגבלה') + '</div>' +
+            '</div>' +
+            '<button type="button" class="mpw-x" id="mpw-close" aria-label="סגירה">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mpw-body">' +
+          '<div class="mpw-perks">' +
+            '<div class="mpw-perk"><span class="mpw-perk-ic">' + CHECK_SVG + '</span><span>בוט וואטסאפ חכם ללא הגבלה (טקסט, קול ותמונות)</span></div>' +
+            '<div class="mpw-perk"><span class="mpw-perk-ic">' + CHECK_SVG + '</span><span>ייבוא אוטומטי מכל הבנקים וכרטיסי האשראי</span></div>' +
+            '<div class="mpw-perk"><span class="mpw-perk-ic">' + CHECK_SVG + '</span><span>סריקת קבלות ב-AI ללא הגבלה + אירועים ודוחות</span></div>' +
+            '<div class="mpw-perk"><span class="mpw-perk-ic">' + CHECK_SVG + '</span><span>קבלה אוטומטית למייל · תמיכה מהירה בוואטסאפ</span></div>' +
+          '</div>' +
+          '<div class="mpw-plans">' + plansHtml + '</div>' +
+          actionBlock +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ ov.classList.add('open'); });
+
+    ov.addEventListener('click', function(e){
+      if(e.target === ov || e.target.closest('#mpw-close')){ closePaywall(); return; }
+      var pb = e.target.closest('[data-mpw-plan]');
+      if(pb){
+        STATE.selectedPlan = pb.getAttribute('data-mpw-plan');
+        ov.querySelectorAll('.mpw-plan').forEach(function(el){
+          el.classList.toggle('sel', el.getAttribute('data-mpw-plan') === STATE.selectedPlan);
+        });
+        return;
+      }
+      if(e.target.closest('#mpw-checkout-btn')){
+        var base = STATE.cfg.checkoutBaseUrl;
+        var uid = '';
+        try { uid = window.auth && window.auth.currentUser ? window.auth.currentUser.uid : ''; } catch(err){}
+        if(!base){
+          if(window.toast) window.toast('תצוגה מקדימה — שער הסליקה יחובר בהשקה', 'info');
+          return;
+        }
+        window.open(base + '?uid=' + encodeURIComponent(uid) + '&plan=' + encodeURIComponent(STATE.selectedPlan), '_blank');
+      }
+    });
+  }
+
+  function initFirestoreListeners(){
+    try {
+      if(!window.db) return;
+      window.db.collection('config').doc('billing').onSnapshot(function(snap){
+        if(snap && snap.exists){
+          var d = snap.data() || {};
+          STATE.cfg.enabled = !!d.enabled;
+          if(d.checkoutBaseUrl) STATE.cfg.checkoutBaseUrl = d.checkoutBaseUrl;
+          if(d.prices) STATE.cfg.prices = Object.assign({}, STATE.cfg.prices, d.prices);
+        }
+      });
+      if(window.auth && typeof window.auth.onAuthStateChanged === 'function'){
+        window.auth.onAuthStateChanged(function(u){
+          if(!u) return;
+          window.db.collection('users').doc(u.uid).onSnapshot(function(snap){
+            if(snap && snap.exists){
+              var d = snap.data() || {};
+              STATE.sub = d.subscription || null;
+              STATE.vipFree = !!d.vipFree;
+            }
+          });
+        });
+      }
+    } catch(e){}
+  }
+
+  window._mntaBilling = {
+    canUse: canUse,
+    isPro: isProActive,
+    isEnabled: function(){ return !!STATE.cfg.enabled; },
+    openPaywall: openPaywall,
+    closePaywall: closePaywall,
+    requirePro: function(feature, reason){
+      if(canUse(feature)) return true;
+      openPaywall({ reason: reason });
+      return false;
+    }
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){
+      initFirestoreListeners();
+      if(isPreviewMode()) setTimeout(function(){ openPaywall(); }, 600);
+    });
+  } else {
+    initFirestoreListeners();
+    if(isPreviewMode()) setTimeout(function(){ openPaywall(); }, 600);
+  }
+})();
+</script>
+
+
+<style id="mnta-live-banner-css">
+  #mnta-live-banner{
+    margin:0 0 12px;padding:10px 14px;border-radius:14px;direction:rtl;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(52,211,153,0.10));
+    border:1px solid rgba(56,189,248,0.28);color:#F8FAFC;font-size:12.5px;font-weight:600;
+    font-family:'Heebo',-apple-system,sans-serif;
+  }
+  body.theme-light #mnta-live-banner{background:rgba(2,132,199,0.08);border-color:rgba(2,132,199,0.22);color:#0F172A}
+  #mnta-live-banner a{color:#34D399;font-weight:800;text-decoration:none;white-space:nowrap}
+  body.theme-light #mnta-live-banner a{color:#059669}
+  #mnta-live-banner button{background:none;border:none;color:inherit;opacity:.55;cursor:pointer;font-size:15px;padding:2px 4px}
+</style>
+<script id="mnta-live-banner-js">
+(function(){
+  function mountBanner(d){
+    var old = document.getElementById('mnta-live-banner');
+    if(old) old.remove();
+    if(!d || !d.enabled || !d.text) return;
+    try { if(d.id && localStorage.getItem('mnta_bn_dismissed') === d.id) return; } catch(e){}
+    var host = document.getElementById('view-dashboard');
+    if(!host) return;
+    var el = document.createElement('div');
+    el.id = 'mnta-live-banner';
+    var esc = function(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); };
+    el.innerHTML = '<span style="flex:1;line-height:1.4">' + esc(d.text) + '</span>' +
+      (d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.cta || 'לפרטים') + '</a>' : '') +
+      '<button type="button" aria-label="סגור">✕</button>';
+    el.querySelector('button').onclick = function(){
+      try { if(d.id) localStorage.setItem('mnta_bn_dismissed', d.id); } catch(e){}
+      el.remove();
+    };
+    host.insertBefore(el, host.firstChild);
+  }
+  function boot(){
+    try {
+      if(!window.db) return;
+      window.db.collection('config').doc('banner').onSnapshot(function(snap){
+        mountBanner(snap && snap.exists ? snap.data() : null);
+      }, function(){});
+    } catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
 </body>
 </html>
