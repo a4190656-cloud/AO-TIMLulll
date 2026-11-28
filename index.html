@@ -6604,9 +6604,261 @@ body.theme-light { background-color: var(--bg) !important; }
       <!-- Budget Alerts Banner -->
       <div id="budget-alerts-banner" class="hidden" style="margin-bottom:14px;"></div>
 
+      <!-- ✦ מחשבון מעשרות — בועה קומפקטית בראש קטגוריות (עיצוב פינטק נקי) ✦ -->
+      <style id="mnta-maaser-css">
+        #mnta-maaser-wrap{margin-bottom:16px}
+        .msr-bubble{
+          position:relative;overflow:hidden;width:100%;display:flex;flex-direction:column;gap:8px;
+          padding:12px 15px;border-radius:18px;cursor:pointer;direction:rtl;text-align:right;
+          background:linear-gradient(145deg,rgba(12,24,36,0.90),rgba(7,14,24,0.94));
+          border:1px solid rgba(52,211,153,0.22);
+          box-shadow:0 8px 24px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.06);
+          transition:transform .16s ease,border-color .18s ease;
+          -webkit-tap-highlight-color:transparent;
+          font-family:'Heebo','Assistant',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+        }
+        .msr-bubble::before{
+          content:'';position:absolute;top:0;left:12%;right:12%;height:1px;
+          background:linear-gradient(90deg,transparent,rgba(52,211,153,0.45),transparent);
+        }
+        .msr-bubble:active{transform:scale(0.985)}
+        .msr-b-ico{
+          width:38px;height:38px;border-radius:12px;flex-shrink:0;
+          display:flex;align-items:center;justify-content:center;
+          background:rgba(52,211,153,0.11);border:1px solid rgba(52,211,153,0.25);color:#34D399;
+        }
+        .msr-b-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+        .msr-b-top{display:flex;align-items:center;gap:7px}
+        .msr-b-title{font-size:14px;font-weight:700;color:#F8FAFC;letter-spacing:-0.15px}
+        .msr-b-pct{
+          font-variant-numeric:tabular-nums;font-size:10.5px;font-weight:700;color:#34D399;
+          padding:1.5px 7px;border-radius:999px;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.24);
+        }
+        .msr-b-sub{font-variant-numeric:tabular-nums;font-size:11.5px;font-weight:400;color:rgba(226,232,240,0.52);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .msr-b-end{display:flex;align-items:center;gap:6px;flex-shrink:0}
+        .msr-b-val{
+          font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:10px;white-space:nowrap;
+          color:#34D399;background:rgba(52,211,153,0.11);border:1px solid rgba(52,211,153,0.24);
+        }
+        .msr-b-val.credit{color:#38BDF8;background:rgba(56,189,248,0.10);border-color:rgba(56,189,248,0.24)}
+        .msr-b-val.even{color:#34D399;background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.34)}
+        .msr-b-chev{color:rgba(226,232,240,0.38);display:flex;align-items:center}
+
+        /* Light mode bubble */
+        body.theme-light .msr-bubble{
+          background:linear-gradient(145deg,#FFFFFF,#F8FAFC);
+          border:1px solid rgba(5,150,105,0.20);
+          box-shadow:0 4px 18px rgba(15,23,42,0.05);
+        }
+        body.theme-light .msr-bubble::before{background:linear-gradient(90deg,transparent,rgba(5,150,105,0.28),transparent)}
+        body.theme-light .msr-b-ico{background:rgba(5,150,105,0.09);border-color:rgba(5,150,105,0.20);color:#059669}
+        body.theme-light .msr-b-title{color:#0F172A}
+        body.theme-light .msr-b-pct{color:#059669;background:rgba(5,150,105,0.09);border-color:rgba(5,150,105,0.20)}
+        body.theme-light .msr-b-sub{color:rgba(15,23,42,0.54)}
+        body.theme-light .msr-b-val{color:#059669;background:rgba(5,150,105,0.09);border-color:rgba(5,150,105,0.22)}
+        body.theme-light .msr-b-val.credit{color:#0284C7;background:rgba(2,132,199,0.08);border-color:rgba(2,132,199,0.22)}
+        body.theme-light .msr-b-chev{color:rgba(15,23,42,0.35)}
+
+        /* Ma'aser Bottom Sheet */
+        #mnta-maaser-overlay{
+          position:fixed;inset:0;z-index:9991;display:flex;align-items:flex-end;justify-content:center;
+          background:rgba(2,6,18,0.70);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+          opacity:0;transition:opacity .24s ease;direction:rtl;
+          font-family:'Heebo','Assistant',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+        }
+        #mnta-maaser-overlay.open{opacity:1}
+        .msr-sheet{
+          width:100%;max-width:480px;max-height:89vh;display:flex;flex-direction:column;overflow:hidden;
+          background:linear-gradient(180deg,#0C1324 0%,#070B16 100%);
+          border:1px solid rgba(255,255,255,0.09);border-bottom:none;border-radius:26px 26px 0 0;
+          box-shadow:0 -20px 64px rgba(0,0,0,0.68);
+          transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1.08,.36,1);
+        }
+        #mnta-maaser-overlay.open .msr-sheet{transform:translateY(0)}
+        .msr-head{padding:0 20px 14px;border-bottom:1px solid rgba(255,255,255,0.07);position:relative;flex-shrink:0}
+        .msr-head::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,0.50),transparent)}
+        .msr-drag{width:36px;height:4px;border-radius:999px;background:rgba(255,255,255,0.14);margin:12px auto 12px}
+        .msr-hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+        .msr-htitle{font-size:18px;font-weight:800;color:#F8FAFC;letter-spacing:-0.25px}
+        .msr-hsub{font-size:12px;font-weight:400;color:rgba(226,232,240,0.52);margin-top:2px}
+        .msr-x{
+          width:32px;height:32px;border-radius:10px;flex-shrink:0;cursor:pointer;
+          border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);
+          color:rgba(226,232,240,0.55);display:flex;align-items:center;justify-content:center;
+        }
+        .msr-seg{
+          display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;border-radius:13px;
+          background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);
+        }
+        .msr-seg-btn{
+          border:none;border-radius:9px;padding:8px 10px;cursor:pointer;font-family:inherit;
+          font-size:12.5px;font-weight:700;color:rgba(226,232,240,0.55);background:transparent;
+          transition:all .18s ease;-webkit-tap-highlight-color:transparent;
+        }
+        .msr-seg-btn.active{
+          color:#041A12;background:linear-gradient(135deg,#34D399,#2DD4BF);
+          box-shadow:0 4px 14px rgba(52,211,153,0.28);
+        }
+        .msr-body{padding:14px 16px calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:14px}
+
+        /* Summary Hero Card */
+        .msr-hero{
+          padding:16px;border-radius:18px;
+          background:linear-gradient(145deg,rgba(16,185,129,0.11),rgba(56,189,248,0.06));
+          border:1px solid rgba(52,211,153,0.22);
+        }
+        .msr-hero-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+        .msr-hero-lbl{font-size:12px;font-weight:600;color:rgba(226,232,240,0.65)}
+        .msr-hero-amt{font-variant-numeric:tabular-nums;font-size:28px;font-weight:800;color:#34D399;letter-spacing:-0.5px;line-height:1.15;margin-top:4px}
+        .msr-hero-amt.credit{color:#38BDF8}
+        .msr-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)}
+        .msr-kpi{display:flex;flex-direction:column;gap:2px}
+        .msr-kpi small{font-size:10.5px;font-weight:500;color:rgba(226,232,240,0.48)}
+        .msr-kpi b{font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:700;color:#F8FAFC}
+
+        /* Carryover row */
+        .msr-carry{
+          display:flex;align-items:center;justify-content:space-between;gap:10px;
+          margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);
+        }
+        .msr-carry-l{font-size:11.5px;font-weight:500;color:rgba(226,232,240,0.62)}
+        .msr-carry-r{display:flex;align-items:center;gap:6px}
+        .msr-carry-inp{
+          width:78px;padding:5px 8px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;
+          text-align:center;color:#F8FAFC;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+          outline:none;font-variant-numeric:tabular-nums;
+        }
+        .msr-carry-inp:focus{border-color:#34D399}
+
+        /* Sections */
+        .msr-sec{
+          border-radius:16px;padding:13px;
+          background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);
+        }
+        .msr-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+        .msr-sec-t{font-size:13px;font-weight:700;color:#F8FAFC}
+        .msr-sec-hint{font-size:11px;color:rgba(226,232,240,0.44)}
+
+        /* Category chips */
+        .msr-chips{display:flex;flex-wrap:wrap;gap:7px}
+        .msr-chip{
+          display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;cursor:pointer;
+          font-family:inherit;font-size:12px;font-weight:600;transition:all .15s;
+          background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.28);color:#34D399;
+          -webkit-tap-highlight-color:transparent;
+        }
+        .msr-chip.exempt{
+          background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.10);color:rgba(226,232,240,0.42);
+          text-decoration:line-through;
+        }
+        .msr-chip-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+        /* Income rows */
+        .msr-rows{display:flex;flex-direction:column;gap:7px;max-height:220px;overflow-y:auto}
+        .msr-row{
+          display:flex;align-items:center;justify-content:space-between;gap:10px;
+          padding:9px 11px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+        }
+        .msr-row.exempt{opacity:0.52}
+        .msr-row-l{flex:1;min-width:0}
+        .msr-row-n{font-size:12.5px;font-weight:600;color:#F8FAFC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .msr-row.exempt .msr-row-n{text-decoration:line-through}
+        .msr-row-m{font-size:10.5px;color:rgba(226,232,240,0.44);margin-top:1px}
+        .msr-row-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+        .msr-row-amt{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:#E2E8F0}
+        .msr-tog{
+          border:none;border-radius:8px;padding:4px 9px;cursor:pointer;font-family:inherit;
+          font-size:11px;font-weight:700;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+          background:rgba(52,211,153,0.13);color:#34D399;border:1px solid rgba(52,211,153,0.28);
+        }
+        .msr-tog.exempt{
+          background:rgba(255,255,255,0.05);color:rgba(226,232,240,0.52);border-color:rgba(255,255,255,0.12);
+        }
+        .msr-empty{font-size:12px;color:rgba(226,232,240,0.42);text-align:center;padding:12px 6px}
+
+        /* Charity deduction & quick add */
+        .msr-sel{
+          width:100%;padding:9px 11px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:600;
+          color:#F8FAFC;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.11);outline:none;margin-bottom:10px;
+        }
+        .msr-sel option{background:#0C1324;color:#F8FAFC}
+        .msr-add-row{display:flex;gap:7px;align-items:center}
+        .msr-inp{
+          flex:1;min-width:0;padding:9px 11px;border-radius:11px;font-family:inherit;font-size:12.5px;font-weight:600;
+          color:#F8FAFC;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.11);outline:none;
+          font-variant-numeric:tabular-nums;
+        }
+        .msr-inp:focus{border-color:#34D399}
+        .msr-add-btn{
+          flex-shrink:0;padding:9px 14px;border:none;border-radius:11px;cursor:pointer;font-family:inherit;
+          font-size:12.5px;font-weight:700;color:#041A12;
+          background:linear-gradient(135deg,#34D399,#2DD4BF);
+          box-shadow:0 4px 14px rgba(52,211,153,0.28);-webkit-tap-highlight-color:transparent;
+        }
+        .msr-add-btn:active{transform:scale(0.96)}
+
+        /* Light mode sheet */
+        body.theme-light #mnta-maaser-overlay{background:rgba(15,23,42,0.34)}
+        body.theme-light .msr-sheet{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border-color:rgba(15,23,42,0.08);box-shadow:0 -18px 52px rgba(15,23,42,0.16)}
+        body.theme-light .msr-head{border-bottom-color:rgba(15,23,42,0.07)}
+        body.theme-light .msr-drag{background:rgba(15,23,42,0.13)}
+        body.theme-light .msr-htitle{color:#0F172A}
+        body.theme-light .msr-hsub{color:rgba(15,23,42,0.55)}
+        body.theme-light .msr-x{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.09);color:rgba(15,23,42,0.55)}
+        body.theme-light .msr-seg{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.08)}
+        body.theme-light .msr-seg-btn{color:rgba(15,23,42,0.55)}
+        body.theme-light .msr-seg-btn.active{color:#FFFFFF;background:linear-gradient(135deg,#059669,#0D9488);box-shadow:0 4px 12px rgba(5,150,105,0.22)}
+        body.theme-light .msr-hero{background:linear-gradient(145deg,rgba(16,185,129,0.08),rgba(2,132,199,0.05));border-color:rgba(5,150,105,0.22)}
+        body.theme-light .msr-hero-lbl{color:rgba(15,23,42,0.62)}
+        body.theme-light .msr-hero-amt{color:#059669}
+        body.theme-light .msr-hero-amt.credit{color:#0284C7}
+        body.theme-light .msr-kpis{border-top-color:rgba(15,23,42,0.08)}
+        body.theme-light .msr-kpi small{color:rgba(15,23,42,0.52)}
+        body.theme-light .msr-kpi b{color:#0F172A}
+        body.theme-light .msr-carry{border-top-color:rgba(15,23,42,0.07)}
+        body.theme-light .msr-carry-l{color:rgba(15,23,42,0.62)}
+        body.theme-light .msr-carry-inp{color:#0F172A;background:#FFFFFF;border-color:rgba(15,23,42,0.14)}
+        body.theme-light .msr-sec{background:#FFFFFF;border-color:rgba(15,23,42,0.08)}
+        body.theme-light .msr-sec-t{color:#0F172A}
+        body.theme-light .msr-sec-hint{color:rgba(15,23,42,0.48)}
+        body.theme-light .msr-chip{background:rgba(5,150,105,0.08);border-color:rgba(5,150,105,0.24);color:#059669}
+        body.theme-light .msr-chip.exempt{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.10);color:rgba(15,23,42,0.42)}
+        body.theme-light .msr-row{background:#F8FAFC;border-color:rgba(15,23,42,0.07)}
+        body.theme-light .msr-row-n{color:#0F172A}
+        body.theme-light .msr-row-m{color:rgba(15,23,42,0.48)}
+        body.theme-light .msr-row-amt{color:#0F172A}
+        body.theme-light .msr-tog{background:rgba(5,150,105,0.09);color:#059669;border-color:rgba(5,150,105,0.24)}
+        body.theme-light .msr-tog.exempt{background:rgba(15,23,42,0.05);color:rgba(15,23,42,0.48);border-color:rgba(15,23,42,0.11)}
+        body.theme-light .msr-sel, body.theme-light .msr-inp{color:#0F172A;background:#F8FAFC;border-color:rgba(15,23,42,0.12)}
+        body.theme-light .msr-sel option{background:#FFFFFF;color:#0F172A}
+        body.theme-light .msr-add-btn{color:#FFFFFF;background:linear-gradient(135deg,#059669,#0D9488)}
+      </style>
+
+
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
         <p style="font-weight:700;font-size:14px">קטגוריות אישיות</p>
         <button id="btn-toggle-add-wiz" class="modern-hover" style="background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.22);border-radius:10px;color:var(--cyan);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;padding:7px 13px;cursor:pointer;transition:all 0.2s;" onclick="toggleCatWizard()">+ קטגוריה חדשה</button>
+      </div>
+
+      <div id="mnta-maaser-wrap">
+        <button id="btn-mnta-maaser" class="msr-bubble" type="button" onclick="window._mntaMaaser && window._mntaMaaser.open()">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <div class="msr-b-ico" aria-hidden="true" style="width:34px;height:34px;border-radius:11px">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <span class="msr-b-title" style="white-space:nowrap">מחשבון מעשרות</span>
+              <span id="msr-b-pct" class="msr-b-pct">10%</span>
+            </div>
+            <div class="msr-b-end">
+              <span id="msr-b-val" class="msr-b-val">₪0</span>
+              <span class="msr-b-chev">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </span>
+            </div>
+          </div>
+          <div id="msr-b-sub" class="msr-b-sub" style="padding-right:44px">מחושב אוטומטית מהכנסות המחזור</div>
+        </button>
       </div>
 
       <!-- ✦ CATEGORY WIZARD 2026 ✦ -->
@@ -10096,6 +10348,7 @@ body.theme-light #evx-panel{background:#fff}
   function calcBal(){ return calcIncome()-calcFixedExp()-calcVarExp(); }
   window._calcBal = calcBal;
   window._fixedLists = function(){ return {inc: fixedIncomes.slice(), exp: fixedExpenses.slice()}; };
+  window._userCatsRef = function(){ return (userCategories || []).slice(); };
   window._mntaSetupState = function(){
     var impDone = false, impRemDone = false;
     try {
@@ -10661,7 +10914,7 @@ window.deletePhoneIdx = function(i) {
     el.classList.remove('hidden');
   }
 
-  function renderAll(){ renderStats(); renderTx(); renderCategoriesList2(); renderDashBudgetAlerts(); if(window._mntaSetupChecklist) window._mntaSetupChecklist.render();
+  function renderAll(){ renderStats(); renderTx(); renderCategoriesList2(); renderDashBudgetAlerts(); if(window._mntaSetupChecklist) window._mntaSetupChecklist.render(); if(window._mntaMaaser) window._mntaMaaser.render();
     /* אם תרשימים פתוחים — עדכן גם אותם */
     if(document.getElementById('view-charts') && !document.getElementById('view-charts').classList.contains('hidden')) renderCharts();
   }
@@ -20794,6 +21047,458 @@ window.mntaOnBack = function () {
     document.addEventListener('DOMContentLoaded', renderBar);
   } else {
     renderBar();
+  }
+})();
+</script>
+
+<!-- ✦ MNTA+ Ma'aser Calculator Controller ("מחשבון מעשרות") ✦ -->
+<script id="mnta-maaser-js">
+(function(){
+  'use strict';
+  var LS_KEY = 'mnta_maaser_v1';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtMoney(n){
+    try { if(typeof window.fmt === 'function') return window.fmt(n); } catch(e){}
+    var neg = n < 0;
+    return (neg ? '-' : '') + '₪' + Math.round(Math.abs(Number(n||0))).toLocaleString('he-IL');
+  }
+  function parseD(d){
+    try { if(typeof window._parseDate === 'function') return window._parseDate(d); } catch(e){}
+    var x = new Date(d);
+    return isNaN(x.getTime()) ? new Date(0) : x;
+  }
+  function getCycleStart(){
+    var cfg = (typeof window._cycleCfg === 'function') ? window._cycleCfg() : { day: 1, on: true };
+    if(cfg && cfg.on === false) return new Date(0);
+    var now = new Date();
+    var day = (cfg && cfg.day) || 1;
+    var s = new Date(now.getFullYear(), now.getMonth(), day);
+    if(now.getDate() < day) s.setMonth(s.getMonth() - 1);
+    s.setHours(0, 0, 0, 0);
+    return s;
+  }
+
+  function loadCfg(){
+    var def = { rate: 10, exemptCats: {}, exemptIds: {}, charityCat: '', carryover: 0 };
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        var o = JSON.parse(raw);
+        if(o && typeof o === 'object'){
+          def.rate = (o.rate === 20) ? 20 : 10;
+          def.exemptCats = o.exemptCats || {};
+          def.exemptIds = o.exemptIds || {};
+          def.charityCat = o.charityCat || '';
+          def.carryover = Number(o.carryover || 0) || 0;
+        }
+      }
+    } catch(e){}
+    return def;
+  }
+  function saveCfg(cfg){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); } catch(e){}
+  }
+
+  function getExpenseCats(){
+    var cats = (typeof window._userCatsRef === 'function') ? window._userCatsRef() : [];
+    var names = [];
+    cats.forEach(function(c){
+      if(c && c.type === 'expense' && c.name && names.indexOf(c.name) === -1) names.push(c.name);
+    });
+    (window.expenses || []).forEach(function(e){
+      if(e && e.category && names.indexOf(e.category) === -1) names.push(e.category);
+    });
+    if(names.indexOf('מעשרות ותרומות') === -1) names.unshift('מעשרות ותרומות');
+    return names;
+  }
+
+  function pickDefaultCharityCat(cfg){
+    if(cfg.charityCat) return cfg.charityCat;
+    var cats = getExpenseCats();
+    var hit = cats.find(function(n){ return /מעשר|צדקה|תרומ/i.test(n); });
+    return hit || 'מעשרות ותרומות';
+  }
+
+  function computeMaaser(){
+    var cfg = loadCfg();
+    var charityCat = pickDefaultCharityCat(cfg);
+    var start = getCycleStart();
+
+    var allInc = (window.incomes || []).filter(function(it){
+      return it && !it.eventId && parseD(it.date) >= start;
+    });
+    var fixedList = (typeof window._fixedLists === 'function') ? (window._fixedLists().inc || []) : [];
+
+    /* Build unified income entries for this cycle */
+    var entries = [];
+    fixedList.forEach(function(fi, idx){
+      var amt = Number(fi.amount || 0);
+      if(!amt) return;
+      var id = 'fixed:' + (fi.id || idx);
+      entries.push({
+        id: id,
+        name: fi.name || 'הכנסה קבועה',
+        cat: 'הכנסה קבועה',
+        amount: amt,
+        dateLabel: 'קבועה חודשית',
+        isFixed: true
+      });
+    });
+    allInc.forEach(function(inc, idx){
+      var amt = Number(inc.amount || 0);
+      if(!amt) return;
+      var id = 'inc:' + (inc.id || idx);
+      var d = parseD(inc.date);
+      var dStr = (d.getTime() > 0) ? (String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0')) : '';
+      entries.push({
+        id: id,
+        name: inc.description || inc.category || 'הכנסה',
+        cat: inc.category || 'הכנסה כללית',
+        amount: amt,
+        dateLabel: dStr || 'המחזור הנוכחי',
+        isFixed: false
+      });
+    });
+
+    /* Collect all income categories */
+    var catSet = {};
+    var userCats = (typeof window._userCatsRef === 'function') ? window._userCatsRef() : [];
+    userCats.forEach(function(c){
+      if(c && c.type === 'income' && c.name) catSet[c.name] = true;
+    });
+    entries.forEach(function(e){ if(e.cat) catSet[e.cat] = true; });
+    if(Object.keys(catSet).length === 0){
+      ['משכורת', 'הכנסה נוספת', 'קצבאות'].forEach(function(n){ catSet[n] = true; });
+    }
+    var incomeCats = Object.keys(catSet);
+
+    /* Calculate liable income */
+    var liableTotal = 0;
+    var exemptTotal = 0;
+    entries.forEach(function(e){
+      var catExempt = !!cfg.exemptCats[e.cat];
+      var idOverride = cfg.exemptIds[e.id];
+      /* idOverride === true -> exempt; idOverride === false -> explicitly included; undefined -> inherit category */
+      var isExempt = (idOverride === true) ? true : (idOverride === false ? false : catExempt);
+      e.isExempt = isExempt;
+      e.catExempt = catExempt;
+      if(isExempt) exemptTotal += e.amount;
+      else liableTotal += e.amount;
+    });
+
+    /* Calculate charity/ma'aser given in current cycle */
+    var charityExps = (window.expenses || []).filter(function(ex){
+      if(!ex || ex.eventId) return false;
+      if(parseD(ex.date) < start) return false;
+      if(ex.category === charityCat) return true;
+      if(!cfg.charityCat && ex.category && /מעשר|צדקה|תרומ/i.test(ex.category)) return true;
+      return false;
+    });
+    var givenTotal = charityExps.reduce(function(sum, ex){ return sum + Number(ex.amount || 0); }, 0);
+
+    var required = Math.round(liableTotal * (cfg.rate / 100));
+    var balance = required + cfg.carryover - givenTotal; /* >0 = owed, <0 = credit, 0 = balanced */
+
+    return {
+      cfg: cfg,
+      charityCat: charityCat,
+      incomeCats: incomeCats,
+      entries: entries,
+      charityExps: charityExps,
+      liableTotal: liableTotal,
+      exemptTotal: exemptTotal,
+      required: required,
+      givenTotal: givenTotal,
+      balance: balance
+    };
+  }
+
+  function renderBubble(){
+    var pctEl = document.getElementById('msr-b-pct');
+    var subEl = document.getElementById('msr-b-sub');
+    var valEl = document.getElementById('msr-b-val');
+    if(!valEl) return;
+    var d = computeMaaser();
+    if(pctEl) pctEl.textContent = d.cfg.rate + '%';
+    if(subEl){
+      subEl.textContent = d.liableTotal > 0
+        ? ('הכנסות חייבות: ' + fmtMoney(d.liableTotal) + ' · הופרש: ' + fmtMoney(d.givenTotal))
+        : 'בחר אילו הכנסות חייבות במעשר ועקוב אוטומטית';
+    }
+    valEl.classList.remove('credit', 'even');
+    if(d.balance > 0){
+      valEl.textContent = 'להפריש ' + fmtMoney(d.balance);
+    } else if(d.balance < 0){
+      valEl.classList.add('credit');
+      valEl.textContent = 'בזכות ' + fmtMoney(Math.abs(d.balance));
+    } else {
+      valEl.classList.add('even');
+      valEl.textContent = d.liableTotal > 0 ? 'מאוזן ✓' : 'פתח';
+    }
+  }
+
+  function renderSheet(){
+    var ov = document.getElementById('mnta-maaser-overlay');
+    if(!ov) return;
+    var d = computeMaaser();
+    var b10 = ov.querySelector('[data-msr-rate="10"]');
+    var b20 = ov.querySelector('[data-msr-rate="20"]');
+    if(b10) b10.classList.toggle('active', d.cfg.rate === 10);
+    if(b20) b20.classList.toggle('active', d.cfg.rate === 20);
+
+    var hLbl = ov.querySelector('#msr-hero-lbl');
+    var hAmt = ov.querySelector('#msr-hero-amt');
+    if(hLbl && hAmt){
+      hAmt.classList.remove('credit');
+      if(d.balance > 0){
+        hLbl.textContent = 'יתרה להפרשה המחזור';
+        hAmt.textContent = fmtMoney(d.balance);
+      } else if(d.balance < 0){
+        hLbl.textContent = 'יתרת זכות לחודש הבא';
+        hAmt.classList.add('credit');
+        hAmt.textContent = fmtMoney(Math.abs(d.balance));
+      } else {
+        hLbl.textContent = 'מצב המעשרות המחזור';
+        hAmt.textContent = d.liableTotal > 0 ? 'מאוזן ✓' : fmtMoney(0);
+      }
+    }
+    var kLiable = ov.querySelector('#msr-k-liable');
+    var kReq = ov.querySelector('#msr-k-req');
+    var kGiven = ov.querySelector('#msr-k-given');
+    if(kLiable) kLiable.textContent = fmtMoney(d.liableTotal);
+    if(kReq) kReq.textContent = fmtMoney(d.required);
+    if(kGiven) kGiven.textContent = fmtMoney(d.givenTotal);
+
+    var carryInp = ov.querySelector('#msr-carry-inp');
+    if(carryInp && document.activeElement !== carryInp){
+      carryInp.value = d.cfg.carryover ? String(d.cfg.carryover) : '';
+    }
+
+    /* Category filter chips */
+    var chipsEl = ov.querySelector('#msr-cat-chips');
+    if(chipsEl){
+      chipsEl.innerHTML = d.incomeCats.map(function(cat){
+        var ex = !!d.cfg.exemptCats[cat];
+        return '<button type="button" class="msr-chip' + (ex ? ' exempt' : '') + '" data-msr-cat="' + esc(cat) + '">' +
+          '<span class="msr-chip-dot"></span>' +
+          '<span>' + esc(cat) + '</span>' +
+          '<span style="font-size:10px;opacity:.75">(' + (ex ? 'פטור' : 'חייב') + ')</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    /* Individual incomes */
+    var rowsEl = ov.querySelector('#msr-inc-rows');
+    if(rowsEl){
+      if(d.entries.length === 0){
+        rowsEl.innerHTML = '<div class="msr-empty">אין הכנסות רשומות במחזור הנוכחי עדיין</div>';
+      } else {
+        rowsEl.innerHTML = d.entries.map(function(e){
+          return '<div class="msr-row' + (e.isExempt ? ' exempt' : '') + '">' +
+            '<div class="msr-row-l">' +
+              '<div class="msr-row-n">' + esc(e.name) + '</div>' +
+              '<div class="msr-row-m">' + esc(e.cat) + ' · ' + esc(e.dateLabel) + '</div>' +
+            '</div>' +
+            '<div class="msr-row-r">' +
+              '<span class="msr-row-amt">' + fmtMoney(e.amount) + '</span>' +
+              '<button type="button" class="msr-tog' + (e.isExempt ? ' exempt' : '') + '" data-msr-inc="' + esc(e.id) + '" data-msr-cur="' + (e.isExempt ? '1' : '0') + '">' +
+                (e.isExempt ? 'פטור' : 'חייב') +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    /* Charity category select */
+    var sel = ov.querySelector('#msr-charity-sel');
+    if(sel){
+      var expCats = getExpenseCats();
+      sel.innerHTML = expCats.map(function(c){
+        return '<option value="' + esc(c) + '"' + (c === d.charityCat ? ' selected' : '') + '>' + esc(c) + '</option>';
+      }).join('');
+    }
+
+    /* Quick add placeholder */
+    var addAmt = ov.querySelector('#msr-add-amt');
+    if(addAmt && !addAmt.value){
+      addAmt.placeholder = d.balance > 0 ? ('סכום (' + Math.round(d.balance) + ')') : 'סכום תרומה';
+    }
+  }
+
+  function closeSheet(){
+    var ov = document.getElementById('mnta-maaser-overlay');
+    if(!ov) return;
+    ov.classList.remove('open');
+    setTimeout(function(){ if(ov.parentNode) ov.remove(); }, 280);
+  }
+
+  function submitMaaserDonation(ov){
+    var amtInp = ov.querySelector('#msr-add-amt');
+    var noteInp = ov.querySelector('#msr-add-note');
+    var d = computeMaaser();
+    var raw = Number(String(amtInp && amtInp.value || '').replace(/[^\d.]/g, ''));
+    if(!raw && d.balance > 0) raw = Math.round(d.balance);
+    if(!raw || raw <= 0){
+      if(window.toast) window.toast('נא להזין סכום הפרשה', 'error');
+      return;
+    }
+    var desc = (noteInp && noteInp.value.trim()) || 'הפרשת מעשרות';
+    var baseAmt = (typeof window._toBase === 'function') ? window._toBase(raw) : raw;
+    var u = null;
+    try { u = window.auth && window.auth.currentUser; } catch(e){}
+    if(!u || !window.db){
+      if(window.toast) window.toast('יש להתחבר כדי לשמור הוצאה', 'error');
+      return;
+    }
+    var btn = ov.querySelector('#msr-add-btn');
+    if(btn) btn.disabled = true;
+    window.db.collection('users').doc(u.uid).collection('expenses').add({
+      amount: baseAmt,
+      description: desc,
+      category: d.charityCat,
+      date: new Date().toISOString()
+    }).then(function(){
+      if(amtInp) amtInp.value = '';
+      if(noteInp) noteInp.value = '';
+      if(btn) btn.disabled = false;
+      if(window.toast) window.toast('הפרשת המעשר נרשמה וקוזזה ✓', 'success');
+      renderBubble();
+      renderSheet();
+    }).catch(function(err){
+      if(btn) btn.disabled = false;
+      if(window.toast) window.toast('שגיאה בשמירה: ' + (err && err.message || ''), 'error');
+    });
+  }
+
+  function openSheet(){
+    var ex = document.getElementById('mnta-maaser-overlay');
+    if(ex) ex.remove();
+    var ov = document.createElement('div');
+    ov.id = 'mnta-maaser-overlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML =
+      '<div class="msr-sheet">' +
+        '<div class="msr-head">' +
+          '<div class="msr-drag"></div>' +
+          '<div class="msr-hrow">' +
+            '<div>' +
+              '<div class="msr-htitle">מחשבון מעשרות</div>' +
+              '<div class="msr-hsub">חישוב אוטומטי מההכנסות והתרומות במחזור הנוכחי</div>' +
+            '</div>' +
+            '<button type="button" class="msr-x" id="msr-close" aria-label="סגירה">' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<div class="msr-seg">' +
+            '<button type="button" class="msr-seg-btn" data-msr-rate="10">מעשר · 10%</button>' +
+            '<button type="button" class="msr-seg-btn" data-msr-rate="20">חומש · 20%</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="msr-body">' +
+          '<div class="msr-hero">' +
+            '<div class="msr-hero-top"><span id="msr-hero-lbl" class="msr-hero-lbl">יתרה להפרשה</span></div>' +
+            '<div id="msr-hero-amt" class="msr-hero-amt">₪0</div>' +
+            '<div class="msr-kpis">' +
+              '<div class="msr-kpi"><small>הכנסות חייבות</small><b id="msr-k-liable">₪0</b></div>' +
+              '<div class="msr-kpi"><small>סך מעשר נדרש</small><b id="msr-k-req">₪0</b></div>' +
+              '<div class="msr-kpi"><small>הופרש בפועל</small><b id="msr-k-given">₪0</b></div>' +
+            '</div>' +
+            '<div class="msr-carry">' +
+              '<span class="msr-carry-l">יתרה / זכות מחודש קודם (מינוס = זכות)</span>' +
+              '<div class="msr-carry-r"><input id="msr-carry-inp" class="msr-carry-inp" type="number" inputmode="decimal" placeholder="0"></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="msr-sec">' +
+            '<div class="msr-sec-head"><span class="msr-sec-t">קטגוריות הכנסה (חייב / פטור)</span><span class="msr-sec-hint">לחץ להחרגה קבועה</span></div>' +
+            '<div id="msr-cat-chips" class="msr-chips"></div>' +
+          '</div>' +
+
+          '<div class="msr-sec">' +
+            '<div class="msr-sec-head"><span class="msr-sec-t">הכנסות המחזור הנוכחי</span><span class="msr-sec-hint">החרגה נקודתית</span></div>' +
+            '<div id="msr-inc-rows" class="msr-rows"></div>' +
+          '</div>' +
+
+          '<div class="msr-sec">' +
+            '<div class="msr-sec-head"><span class="msr-sec-t">קיזוז תרומות והפרשה מהירה</span><span class="msr-sec-hint">מתעדכן אוטומטית</span></div>' +
+            '<select id="msr-charity-sel" class="msr-sel" aria-label="קטגוריית צדקה לקיזוז"></select>' +
+            '<div class="msr-add-row">' +
+              '<input id="msr-add-amt" class="msr-inp" type="number" inputmode="decimal" placeholder="סכום">' +
+              '<input id="msr-add-note" class="msr-inp" type="text" placeholder="תיאור (אופציונלי)">' +
+              '<button type="button" id="msr-add-btn" class="msr-add-btn">+ הפרש</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(ov);
+    renderSheet();
+    requestAnimationFrame(function(){ ov.classList.add('open'); });
+
+    ov.addEventListener('click', function(e){
+      if(e.target === ov || e.target.closest('#msr-close')){ closeSheet(); return; }
+      var rateBtn = e.target.closest('[data-msr-rate]');
+      if(rateBtn){
+        var cfg = loadCfg();
+        cfg.rate = Number(rateBtn.getAttribute('data-msr-rate')) === 20 ? 20 : 10;
+        saveCfg(cfg); renderBubble(); renderSheet(); return;
+      }
+      var catBtn = e.target.closest('[data-msr-cat]');
+      if(catBtn){
+        var cName = catBtn.getAttribute('data-msr-cat');
+        var cfg2 = loadCfg();
+        if(cfg2.exemptCats[cName]) delete cfg2.exemptCats[cName]; else cfg2.exemptCats[cName] = true;
+        saveCfg(cfg2); renderBubble(); renderSheet(); return;
+      }
+      var incBtn = e.target.closest('[data-msr-inc]');
+      if(incBtn){
+        var iid = incBtn.getAttribute('data-msr-inc');
+        var wasEx = incBtn.getAttribute('data-msr-cur') === '1';
+        var cfg3 = loadCfg();
+        cfg3.exemptIds[iid] = !wasEx;
+        saveCfg(cfg3); renderBubble(); renderSheet(); return;
+      }
+      if(e.target.closest('#msr-add-btn')){
+        submitMaaserDonation(ov);
+      }
+    });
+
+    var selEl = ov.querySelector('#msr-charity-sel');
+    if(selEl){
+      selEl.addEventListener('change', function(){
+        var cfg4 = loadCfg();
+        cfg4.charityCat = selEl.value;
+        saveCfg(cfg4); renderBubble(); renderSheet();
+      });
+    }
+    var carryEl = ov.querySelector('#msr-carry-inp');
+    if(carryEl){
+      carryEl.addEventListener('input', function(){
+        var cfg5 = loadCfg();
+        cfg5.carryover = Number(carryEl.value || 0) || 0;
+        saveCfg(cfg5); renderBubble(); renderSheet();
+      });
+    }
+  }
+
+  window._mntaMaaser = {
+    render: function(){ renderBubble(); renderSheet(); },
+    open: openSheet,
+    close: closeSheet,
+    compute: computeMaaser
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', renderBubble);
+  } else {
+    renderBubble();
   }
 })();
 </script>
