@@ -13,9 +13,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
   :root{
-    --bg:#050811;--card:#0C1324;--card2:#10192F;--line:rgba(255,255,255,0.08);
-    --text:#F8FAFC;--muted:rgba(226,232,240,0.56);
-    --green:#34D399;--cyan:#38BDF8;--amber:#FBBF24;--red:#F87171;
+    --bg:#050811;--line:rgba(255,255,255,0.08);--text:#F8FAFC;--muted:rgba(226,232,240,0.56);
+    --green:#34D399;--cyan:#38BDF8;--amber:#FBBF24;--red:#F87171;--violet:#A78BFA;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   body{
@@ -39,27 +38,24 @@
   .gate-t{font-size:20px;font-weight:800;margin-bottom:6px}
   .gate-s{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:20px}
   .btn-primary{
-    width:100%;padding:13px 16px;border:none;border-radius:14px;cursor:pointer;font-family:inherit;
-    font-size:14.5px;font-weight:800;color:#041A12;background:linear-gradient(135deg,#34D399,#2DD4BF);
-    box-shadow:0 8px 22px rgba(52,211,153,0.26);transition:transform .15s;
+    width:100%;padding:12px 16px;border:none;border-radius:13px;cursor:pointer;font-family:inherit;
+    font-size:14px;font-weight:800;color:#041A12;background:linear-gradient(135deg,#34D399,#2DD4BF);
+    box-shadow:0 8px 22px rgba(52,211,153,0.24);transition:transform .15s;
   }
   .btn-primary:active{transform:scale(0.98)}
   .btn-ghost{
-    padding:9px 13px;border-radius:11px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;
+    padding:8px 12px;border-radius:11px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;
     color:var(--text);background:rgba(255,255,255,0.05);border:1px solid var(--line);
   }
-  .err-box{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:12.5px;color:#FCA5A5;background:rgba(248,113,113,0.10);border:1px solid rgba(248,113,113,0.25)}
+  .err-box{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:12px;color:#FCA5A5;background:rgba(248,113,113,0.10);border:1px solid rgba(248,113,113,0.25);line-height:1.45}
 
   /* Topbar */
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding-top:4px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding-top:4px}
   .tb-l{display:flex;align-items:center;gap:10px}
   .tb-l img{width:34px;height:34px;border-radius:10px}
-  .tb-title{font-size:16px;font-weight:800;line-height:1.15}
+  .tb-title{font-size:15.5px;font-weight:800;line-height:1.15}
   .tb-sub{font-size:11px;color:var(--muted)}
-  .status-pill{
-    display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
-    font-size:11px;font-weight:700;border:1px solid;
-  }
+  .status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid}
   .status-pill.off{color:var(--muted);background:rgba(255,255,255,0.04);border-color:var(--line)}
   .status-pill.on{color:var(--green);background:rgba(52,211,153,0.12);border-color:rgba(52,211,153,0.32)}
   .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -67,85 +63,98 @@
   /* Cards & KPI */
   .card{
     background:linear-gradient(160deg,rgba(14,22,42,0.92),rgba(8,13,26,0.96));
-    border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;
+    border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:13px;
     box-shadow:0 10px 30px rgba(0,0,0,0.28);
   }
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .card-t{font-size:15px;font-weight:800}
-  .card-s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .card-t{font-size:14.5px;font-weight:800}
+  .card-s{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
 
-  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px}
-  .kpi{padding:13px 14px;border-radius:16px;background:rgba(255,255,255,0.03);border:1px solid var(--line)}
-  .kpi small{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}
-  .kpi b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:13px}
+  .kpi{padding:12px 13px;border-radius:15px;background:rgba(255,255,255,0.03);border:1px solid var(--line)}
+  .kpi small{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
+  .kpi b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
   .kpi.green b{color:var(--green)}
   .kpi.cyan b{color:var(--cyan)}
+  .kpi.amber b{color:var(--amber)}
+  .kpi.red b{color:var(--red)}
 
-  /* Master Switch Hero */
   .master-box{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border-radius:16px;
-    background:rgba(255,255,255,0.03);border:1px solid var(--line);margin-bottom:14px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border-radius:15px;
+    background:rgba(255,255,255,0.03);border:1px solid var(--line);margin-bottom:13px;
   }
   .master-box.live{background:rgba(52,211,153,0.08);border-color:rgba(52,211,153,0.30)}
   .sw{
-    position:relative;width:54px;height:30px;border-radius:999px;border:none;cursor:pointer;flex-shrink:0;
+    position:relative;width:50px;height:28px;border-radius:999px;border:none;cursor:pointer;flex-shrink:0;
     background:rgba(255,255,255,0.14);transition:background .2s;
   }
   .sw::after{
-    content:'';position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;
+    content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;
     background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);transition:transform .2s;
   }
   .sw.on{background:var(--green)}
-  .sw.on::after{transform:translateX(-24px)}
+  .sw.on::after{transform:translateX(-22px)}
+  .sw.danger.on{background:var(--red)}
 
-  /* Form controls */
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-  .fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-  .fld label{font-size:11.5px;font-weight:600;color:var(--muted)}
-  .inp, .sel{
-    width:100%;padding:10px 12px;border-radius:12px;font-family:inherit;font-size:13.5px;font-weight:600;
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+  .fld{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+  .fld label{font-size:11px;font-weight:600;color:var(--muted)}
+  .inp, .sel, .ta{
+    width:100%;padding:9px 11px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:600;
     color:var(--text);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.11);outline:none;
     font-variant-numeric:tabular-nums;
   }
-  .inp:focus, .sel:focus{border-color:var(--green)}
-  .row-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,0.06)}
-  .btn-row{display:flex;gap:8px;margin-top:12px}
+  .sel option{background:#0C1324;color:#F8FAFC}
+  .ta{min-height:68px;resize:vertical;line-height:1.45}
+  .inp:focus, .sel:focus, .ta:focus{border-color:var(--green)}
+  .row-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,0.06)}
+  .row-sw:first-of-type{border-top:none;padding-top:2px}
+  .btn-row{display:flex;gap:8px;margin-top:10px}
 
-  /* Users List */
-  .u-list{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto}
+  /* Lists */
+  .u-list{display:flex;flex-direction:column;gap:8px;max-height:400px;overflow-y:auto}
   .u-card{
-    padding:11px 12px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid var(--line);
+    padding:11px 12px;border-radius:13px;background:rgba(255,255,255,0.03);border:1px solid var(--line);
     display:flex;align-items:center;justify-content:space-between;gap:10px;
   }
+  .u-card.col{flex-direction:column;align-items:stretch;gap:8px}
   .u-info{min-width:0;flex:1}
-  .u-name{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .u-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .u-meta{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .u-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
-  .tag{padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
+  .u-body{font-size:12.5px;color:#E2E8F0;line-height:1.45;white-space:pre-wrap}
+  .u-acts{display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap}
+  .tag{padding:2.5px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
   .tag.vip{background:rgba(52,211,153,0.14);color:var(--green);border:1px solid rgba(52,211,153,0.28)}
+  .tag.open{background:rgba(251,191,36,0.14);color:var(--amber);border:1px solid rgba(251,191,36,0.30)}
   .tag.free{background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--line)}
   .mini-btn{
     padding:5px 9px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;
     border:1px solid rgba(56,189,248,0.28);background:rgba(56,189,248,0.10);color:var(--cyan);
   }
+  .mini-btn.ok{border-color:rgba(52,211,153,0.30);background:rgba(52,211,153,0.10);color:var(--green)}
   .mini-btn.off{border-color:rgba(248,113,113,0.28);background:rgba(248,113,113,0.09);color:var(--red)}
 
-  /* Tabs Bottom Nav */
+  .pills{display:flex;gap:6px;margin-bottom:10px}
+  .pill{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .pill.active{color:#041A12;background:var(--green);border-color:var(--green)}
+
+  /* Bottom 5-Tab Nav */
   .nav{
     position:fixed;bottom:0;left:0;right:0;z-index:50;
-    background:rgba(7,11,22,0.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
-    padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(7,11,22,0.95);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+    padding:7px 8px calc(9px + env(safe-area-inset-bottom,0px));
   }
-  .nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
   .nav-btn{
-    border:none;background:transparent;color:var(--muted);padding:7px 4px;border-radius:12px;
-    cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;
+    position:relative;border:none;background:transparent;color:var(--muted);padding:6px 2px;border-radius:11px;
+    cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;
   }
   .nav-btn.active{color:var(--green);background:rgba(52,211,153,0.10)}
+  .nbadge{position:absolute;top:2px;left:12px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--amber);color:#041A12;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
 
   .code-box{
-    direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:11px;line-height:1.45;
-    padding:12px;border-radius:12px;background:#03060E;border:1px solid var(--line);color:#CBD5E1;
+    direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:10.5px;line-height:1.45;
+    padding:11px;border-radius:12px;background:#03060E;border:1px solid var(--line);color:#CBD5E1;
     overflow-x:auto;white-space:pre;max-height:220px;
   }
   .toast{
@@ -165,7 +174,7 @@
   <div class="gate-card">
     <img class="gate-logo" src="https://raw.githubusercontent.com/a4190656-cloud/AO-TIMLulll/refs/heads/main/icon-512.png" alt="MNTA+">
     <div class="gate-t">אזור ניהול — MNTA+</div>
-    <div class="gate-s">כניסה מאובטחת למנהל המערכת בלבד. התחבר עם חשבון הגוגל שלך כדי לנהל משתמשים, פרימיום והגדרות.</div>
+    <div class="gate-s">כניסה מאובטחת למנהל המערכת בלבד. התחבר עם חשבון הגוגל שלך כדי לנהל פרימיום, משתמשים, פיצ׳רים ופניות.</div>
     <button id="btn-login" class="btn-primary" type="button">כניסה עם Google</button>
     <div id="gate-err" class="err-box hidden"></div>
   </div>
@@ -181,14 +190,21 @@
         <div id="admin-email" class="tb-sub"></div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:7px">
+    <div style="display:flex;align-items:center;gap:6px">
       <span id="hdr-status" class="status-pill off"><span class="dot"></span>פרימיום כבוי</span>
       <button id="btn-logout" class="btn-ghost" type="button" style="padding:5px 9px;font-size:11px">יציאה</button>
     </div>
   </div>
 
-  <!-- TAB 1: BILLING & LAUNCH -->
+  <!-- TAB 1: REVENUE & BILLING -->
   <div id="tab-billing">
+    <div class="kpi-grid">
+      <div class="kpi green"><small>MRR חודשי משוער</small><b id="r-mrr">₪0</b></div>
+      <div class="kpi cyan"><small>הכנסות החודש</small><b id="r-month">₪0</b></div>
+      <div class="kpi"><small>מנויים פעילים בתשלום</small><b id="r-paid">0</b></div>
+      <div class="kpi red"><small>כרטיסים בבעיה / חסד</small><b id="r-grace">0</b></div>
+    </div>
+
     <div class="card">
       <div class="card-head">
         <div>
@@ -198,7 +214,7 @@
       </div>
       <div id="master-box" class="master-box">
         <div>
-          <div id="master-lbl" style="font-size:14.5px;font-weight:800">מצב נוכחי: חינם לכולם (כבוי)</div>
+          <div id="master-lbl" style="font-size:14px;font-weight:800">מצב נוכחי: חינם לכולם (כבוי)</div>
           <div id="master-sub" style="font-size:11.5px;color:var(--muted);margin-top:2px">אף משתמש לא רואה דרישת תשלום</div>
         </div>
         <button id="sw-billing" class="sw" type="button" aria-label="הפעלת פרימיום"></button>
@@ -218,8 +234,8 @@
 
       <div class="row-sw">
         <div>
-          <div style="font-size:13px;font-weight:700">השקה שקטה (משתמשים חדשים בלבד)</div>
-          <div style="font-size:11px;color:var(--muted)">משתמשים שנרשמו לפני ההשקה נשארים פתוחים</div>
+          <div style="font-size:12.5px;font-weight:700">השקה שקטה (משתמשים חדשים בלבד)</div>
+          <div style="font-size:11px;color:var(--muted)">משתמשים קיימים נשארים פתוחים</div>
         </div>
         <button id="sw-soft" class="sw on" type="button"></button>
       </div>
@@ -241,47 +257,140 @@
     </div>
     <div class="card">
       <div class="card-head">
-        <div><div class="card-t">ניהול משתמשים</div><div class="card-s">חיפוש ומתן VIP חינם לחברים ומשפחה בקליק</div></div>
+        <div><div class="card-t">ניהול משתמשים</div><div class="card-s">מתן VIP חינם או הארכת ניסיון בקליק</div></div>
         <button id="btn-reload-users" class="btn-ghost" type="button">רענן</button>
+      </div>
+      <div class="pills" id="u-filters">
+        <button type="button" class="pill active" data-uf="all">הכל</button>
+        <button type="button" class="pill" data-uf="vip">VIP ופרו</button>
+        <button type="button" class="pill" data-uf="free">חינם</button>
       </div>
       <input id="u-search" class="inp" placeholder="חפש לפי שם, מייל או UID..." style="margin-bottom:10px">
       <div id="u-list" class="u-list"><div style="text-align:center;color:var(--muted);padding:18px;font-size:13px">טוען משתמשים...</div></div>
     </div>
   </div>
 
-  <!-- TAB 3: BANNER & FEATURES -->
-  <div id="tab-banner" class="hidden">
+  <!-- TAB 3: CONTROL (FEATURE FLAGS, BANNER, TARGETED BROADCAST) -->
+  <div id="tab-control" class="hidden">
     <div class="card">
       <div class="card-head">
-        <div><div class="card-t">באנר הודעה למשתמשים</div><div class="card-s">הודעה נקייה בראש האפליקציה לכל המשתמשים</div></div>
+        <div><div class="card-t">מתגי פיצ׳רים מרחוק (Feature Flags)</div><div class="card-s">הדלקה/כיבוי בזמן אמת באפליקציה בלי לגעת בקוד</div></div>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">מחשבון מעשרות</div><div style="font-size:11px;color:var(--muted)">בועה ומחשבון במסך קטגוריות</div></div>
+        <button id="ff-maaser" class="sw on" type="button"></button>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">בר «מה נשאר לעשות»</div><div style="font-size:11px;color:var(--muted)">צ׳קליסט הקמה במסך הבית</div></div>
+        <button id="ff-checklist" class="sw on" type="button"></button>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">סריקת קבלות ב-AI</div><div style="font-size:11px;color:var(--muted)">כרטיס סריקת קבלה במסך הבית</div></div>
+        <button id="ff-receipts" class="sw on" type="button"></button>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700;color:var(--red)">מצב תחזוקה</div><div style="font-size:11px;color:var(--muted)">מציג מסך תחזוקה למשתמשים (אתה נשאר פתוח)</div></div>
+        <button id="ff-maint" class="sw danger" type="button"></button>
+      </div>
+      <div class="fld" style="margin-top:8px"><label>הודעת מצב תחזוקה</label><input id="ff-maint-msg" class="inp" value="אנחנו משדרגים את מנטה+ וחוזרים תוך כמה דקות"></div>
+      <button id="btn-save-ff" class="btn-primary" type="button">שמור מתגי פיצ׳רים</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-t">באנר קבוע בראש האפליקציה</div><div class="card-s">שורה נקייה לכל המשתמשים</div></div>
         <button id="sw-banner" class="sw" type="button"></button>
       </div>
-      <div class="fld"><label>טקסט ההודעה</label><input id="bn-text" class="inp" placeholder="למשל: חדש במנטה+ — מחשבון מעשרות ושער דולר חי!"></div>
+      <div class="fld"><label>טקסט הבאנר</label><input id="bn-text" class="inp" placeholder="חדש במנטה+ — מחשבון מעשרות ושער דולר חי!"></div>
       <div class="grid2">
-        <div class="fld"><label>טקסט כפתור (אופציונלי)</label><input id="bn-cta" class="inp" placeholder="לפרטים"></div>
+        <div class="fld"><label>כפתור (אופציונלי)</label><input id="bn-cta" class="inp" placeholder="לפרטים"></div>
         <div class="fld"><label>קישור (אופציונלי)</label><input id="bn-url" class="inp" dir="ltr" placeholder="https://..."></div>
       </div>
-      <button id="btn-save-banner" class="btn-primary" type="button">שמור ועדכן באנר</button>
+      <button id="btn-save-banner" class="btn-primary" type="button">שמור באנר</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-t">שליחת הודעה ממוקדת לקהל</div><div class="card-s">מוצגת פעם אחת למשתמשים שמתאימים לקהל שבחרת</div></div>
+      </div>
+      <div class="fld">
+        <label>קהל יעד</label>
+        <select id="bc-seg" class="sel">
+          <option value="all">כל המשתמשים</option>
+          <option value="free">משתמשי חינם בלבד</option>
+          <option value="founders">משתמשים ותיקים (מייסדים)</option>
+          <option value="inactive7">לא פעילים מעל 7 ימים</option>
+        </select>
+      </div>
+      <div class="fld"><label>כותרת</label><input id="bc-title" class="inp" placeholder="הטבת מייסדים בלעדית בשבילך"></div>
+      <div class="fld"><label>תוכן ההודעה</label><textarea id="bc-body" class="ta" placeholder="כתוב כאן הודעה קצרה שתיפתח למשתמשים בקהל שבחרת..."></textarea></div>
+      <div class="grid2">
+        <div class="fld"><label>כפתור פעולה (אופציונלי)</label><input id="bc-cta" class="inp" placeholder="לצפייה"></div>
+        <div class="fld"><label>קישור (אופציונלי)</label><input id="bc-url" class="inp" dir="ltr" placeholder="https://..."></div>
+      </div>
+      <div class="btn-row">
+        <button id="btn-send-bc" class="btn-primary" type="button" style="flex:1">שגר הודעה ממוקדת</button>
+        <button id="btn-clear-bc" class="btn-ghost" type="button">נקה פעילה</button>
+      </div>
     </div>
   </div>
 
-  <!-- TAB 4: COUPONS & SECURITY -->
-  <div id="tab-tools" class="hidden">
+  <!-- TAB 4: SUPPORT TICKETS -->
+  <div id="tab-tickets" class="hidden">
     <div class="card">
       <div class="card-head">
-        <div><div class="card-t">קופונים והטבות</div><div class="card-s">קודי הנחה או חודשי מתנה להשקה ולחברים</div></div>
+        <div><div class="card-t">מרכז תקלות ופניות</div><div class="card-s">כל הדיווחים שנשלחו מתוך «תקלה? דברו איתנו»</div></div>
+        <button id="btn-reload-tickets" class="btn-ghost" type="button">רענן</button>
+      </div>
+      <div class="pills" id="tk-filters">
+        <button type="button" class="pill active" data-tkf="open">פתוחות</button>
+        <button type="button" class="pill" data-tkf="all">הכל</button>
+      </div>
+      <div id="tk-list" class="u-list"><div style="text-align:center;color:var(--muted);padding:18px;font-size:13px">טוען פניות...</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: ALERTS, COUPONS & SECURITY -->
+  <div id="tab-more" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-t">התראות אוטומטיות אליך</div><div class="card-s">איזה אירועים ישלחו לך התראה מיד מהשרת/בוט</div></div>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">משתמש חדש נרשם</div></div>
+        <button id="al-user" class="sw on" type="button"></button>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">מנוי חדש שילם</div></div>
+        <button id="al-pay" class="sw on" type="button"></button>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">תשלום נכשל / ביטול</div></div>
+        <button id="al-fail" class="sw on" type="button"></button>
+      </div>
+      <div class="row-sw">
+        <div><div style="font-size:13px;font-weight:700">פניית תקלה חדשה</div></div>
+        <button id="al-ticket" class="sw on" type="button"></button>
+      </div>
+      <div class="fld" style="margin-top:8px"><label>מספר וואטסאפ להתראות מנהל</label><input id="al-phone" class="inp" dir="ltr" value="972534190656"></div>
+      <button id="btn-save-alerts" class="btn-primary" type="button">שמור העדפות התראות</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-t">קופונים והטבות</div><div class="card-s">קודי הנחה להשקה ולחברים</div></div>
       </div>
       <div class="grid2">
         <div class="fld"><label>קוד קופון</label><input id="cp-code" class="inp" dir="ltr" placeholder="FOUNDER50"></div>
-        <div class="fld"><label>אחוז הנחה / ימי מתנה</label><input id="cp-val" class="inp" type="number" value="50"></div>
+        <div class="fld"><label>אחוז הנחה</label><input id="cp-val" class="inp" type="number" value="50"></div>
       </div>
-      <button id="btn-add-coupon" class="btn-primary" type="button" style="margin-bottom:12px">צור קופון</button>
+      <button id="btn-add-coupon" class="btn-primary" type="button" style="margin-bottom:11px">צור קופון</button>
       <div id="cp-list" class="u-list"></div>
     </div>
 
     <div class="card">
       <div class="card-head">
-        <div><div class="card-t">אבטחת Firestore Rules</div><div class="card-s">העתק והדבק פעם אחת ב-Firebase Console → Firestore → Rules כדי לנעול הרשאות ניהול רק למייל שלך</div></div>
+        <div><div class="card-t">אבטחת Firestore Rules</div><div class="card-s">העתק והדבק פעם אחת ב-Firebase Console → Firestore → Rules</div></div>
         <button id="btn-copy-rules" class="btn-ghost" type="button">העתק</button>
       </div>
       <div id="rules-box" class="code-box">rules_version = '2';
@@ -297,6 +406,17 @@ service cloud.firestore {
     match /coupons/{code} {
       allow read: if request.auth != null;
       allow write: if isAdmin();
+    }
+    match /payments/{id} {
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow write: if isAdmin();
+    }
+    match /support_tickets/{id} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if isAdmin();
+    }
+    match /broadcasts/{id} {
+      allow read, write: if isAdmin();
     }
     match /users/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
@@ -314,24 +434,29 @@ service cloud.firestore {
   </div>
 </div>
 
-<!-- Bottom Navigation -->
+<!-- 5-Tab Bottom Nav -->
 <nav id="admin-nav" class="nav hidden">
   <div class="nav-in">
     <button class="nav-btn active" data-tab="billing" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
       <span>פרימיום</span>
     </button>
     <button class="nav-btn" data-tab="users" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>משתמשים</span>
     </button>
-    <button class="nav-btn" data-tab="banner" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      <span>באנר</span>
+    <button class="nav-btn" data-tab="control" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>שליטה</span>
     </button>
-    <button class="nav-btn" data-tab="tools" type="button">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span>קופונים</span>
+    <button class="nav-btn" data-tab="tickets" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>פניות</span>
+      <span id="tk-badge" class="nbadge hidden">0</span>
+    </button>
+    <button class="nav-btn" data-tab="more" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>עוד</span>
     </button>
   </div>
 </nav>
@@ -354,13 +479,14 @@ service cloud.firestore {
   db.settings({ experimentalAutoDetectLongPolling: true, useFetchStreams: false });
 
   var $ = function(id){ return document.getElementById(id); };
-  var state = { billing: { enabled: false, softLaunchNewUsersOnly: true }, banner: { enabled: false }, users: [] };
+  var state = { billing: { enabled: false, softLaunchNewUsersOnly: true }, users: [], uFilter: 'all', tickets: [], tkFilter: 'open' };
 
   function toast(msg){
     var el = $('toast'); el.textContent = msg; el.classList.add('show');
     clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('show'); }, 2400);
   }
   function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtIls(n){ return '₪' + Math.round(Number(n||0)).toLocaleString('he-IL'); }
 
   function renderBillingUI(){
     var on = !!state.billing.enabled;
@@ -374,7 +500,7 @@ service cloud.firestore {
     $('sw-soft').classList.toggle('on', state.billing.softLaunchNewUsersOnly !== false);
   }
 
-  function loadConfig(){
+  function loadAllConfig(){
     db.collection('config').doc('billing').get().then(function(snap){
       if(snap.exists){
         var d = snap.data() || {};
@@ -388,35 +514,74 @@ service cloud.firestore {
         if(d.checkoutBaseUrl) $('p-checkout').value = d.checkoutBaseUrl;
       }
       renderBillingUI();
-    }).catch(function(e){ toast('הערה: עדכן Firestore Rules (בלשונית קופונים)'); });
+    }).catch(function(){});
+
+    db.collection('config').doc('features').get().then(function(snap){
+      var d = snap.exists ? (snap.data() || {}) : {};
+      $('ff-maaser').classList.toggle('on', d.maaser !== false);
+      $('ff-checklist').classList.toggle('on', d.checklist !== false);
+      $('ff-receipts').classList.toggle('on', d.receipts !== false);
+      $('ff-maint').classList.toggle('on', !!d.maintenance);
+      if(d.maintenanceMsg) $('ff-maint-msg').value = d.maintenanceMsg;
+    }).catch(function(){});
 
     db.collection('config').doc('banner').get().then(function(snap){
       if(snap.exists){
         var d = snap.data() || {};
-        state.banner = d;
         $('sw-banner').classList.toggle('on', !!d.enabled);
         $('bn-text').value = d.text || '';
         $('bn-cta').value = d.cta || '';
         $('bn-url').value = d.url || '';
       }
     }).catch(function(){});
+
+    db.collection('config').doc('alerts').get().then(function(snap){
+      if(snap.exists){
+        var d = snap.data() || {};
+        $('al-user').classList.toggle('on', d.newUser !== false);
+        $('al-pay').classList.toggle('on', d.newPayment !== false);
+        $('al-fail').classList.toggle('on', d.paymentFailed !== false);
+        $('al-ticket').classList.toggle('on', d.newTicket !== false);
+        if(d.adminPhone) $('al-phone').value = d.adminPhone;
+      }
+    }).catch(function(){});
+
+    /* Load Revenue & MRR KPIs */
+    var now = new Date();
+    var monthStart = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
+    db.collection('payments').where('processedAt', '>=', monthStart).get().then(function(qs){
+      var sum = 0;
+      qs.forEach(function(doc){ var d = doc.data(); if(d.event === 'payment_succeeded') sum += Number(d.amountIls || 0); });
+      $('r-month').textContent = fmtIls(sum);
+    }).catch(function(){});
   }
 
   function loadUsers(){
-    $('u-list').innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:13px">טוען משתמשים...</div>';
-    db.collection('users').limit(300).get().then(function(qs){
-      var arr = [];
-      var now = Date.now(), weekAgo = now - 7*86400000;
-      var vipC = 0, botC = 0, newC = 0;
+    $('u-list').innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;font-size:12.5px">טוען משתמשים...</div>';
+    db.collection('users').limit(400).get().then(function(qs){
+      var arr = [], now = Date.now(), weekAgo = now - 7*86400000;
+      var vipC = 0, botC = 0, newC = 0, paidC = 0, graceC = 0, mrr = 0;
+      var pM = Number($('p-monthly').value)||19, pY = Number($('p-yearly').value)||179, pF = Number($('p-family').value)||29;
       qs.forEach(function(doc){
         var d = doc.data() || {};
-        var isVip = !!d.vipFree || (d.subscription && d.subscription.status === 'active');
+        var sub = d.subscription || {};
+        var activeSub = sub.status === 'active';
+        var inGrace = sub.status === 'grace' || sub.status === 'past_due';
+        if(activeSub){
+          paidC++;
+          if(sub.plan === 'pro_yearly') mrr += pY / 12;
+          else if(sub.plan === 'family_monthly') mrr += pF;
+          else if(sub.plan === 'founder_monthly') mrr += 12;
+          else mrr += pM;
+        }
+        if(inGrace) graceC++;
+        var isVip = !!d.vipFree || activeSub;
         var hasPhone = Array.isArray(d.phones) ? d.phones.length > 0 : !!d.phone;
         var createdMs = d.firstUseAt && d.firstUseAt.toMillis ? d.firstUseAt.toMillis() : (d.firstUseAt ? new Date(d.firstUseAt).getTime() : 0);
         if(isVip) vipC++;
         if(hasPhone) botC++;
         if(createdMs && createdMs >= weekAgo) newC++;
-        arr.push({ uid: doc.id, name: d.displayName || d.name || 'ללא שם', email: d.email || '', vipFree: !!d.vipFree, isVip: isVip, createdMs: createdMs });
+        arr.push({ uid: doc.id, name: d.displayName || d.name || 'ללא שם', email: d.email || '', vipFree: !!d.vipFree, activeSub: activeSub, isVip: isVip, createdMs: createdMs });
       });
       arr.sort(function(a,b){ return (b.createdMs||0) - (a.createdMs||0); });
       state.users = arr;
@@ -424,28 +589,65 @@ service cloud.firestore {
       $('k-vip').textContent = vipC;
       $('k-bot').textContent = botC;
       $('k-new').textContent = newC;
+      $('r-mrr').textContent = fmtIls(mrr);
+      $('r-paid').textContent = paidC;
+      $('r-grace').textContent = graceC;
       renderUsers();
     }).catch(function(err){
-      $('u-list').innerHTML = '<div class="err-box">כדי לצפות ברשימת כל המשתמשים, הדבק פעם אחת את ה-Firestore Rules מלשונית «קופונים».<br><small style="opacity:.75">' + esc(err.message) + '</small></div>';
+      $('u-list').innerHTML = '<div class="err-box">כדי לצפות ברשימת המשתמשים, הדבק פעם אחת את חוקי האבטחה (לשונית «עוד»).<br><small style="opacity:.7">' + esc(err.message) + '</small></div>';
     });
   }
 
   function renderUsers(){
     var q = ($('u-search').value || '').trim().toLowerCase();
     var list = state.users.filter(function(u){
+      if(state.uFilter === 'vip' && !u.isVip) return false;
+      if(state.uFilter === 'free' && u.isVip) return false;
       if(!q) return true;
       return (u.name + ' ' + u.email + ' ' + u.uid).toLowerCase().indexOf(q) !== -1;
     });
-    if(!list.length){
-      $('u-list').innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;font-size:12.5px">לא נמצאו משתמשים</div>';
-      return;
-    }
+    if(!list.length){ $('u-list').innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:12.5px">לא נמצאו משתמשים</div>'; return; }
     $('u-list').innerHTML = list.map(function(u){
       return '<div class="u-card">' +
         '<div class="u-info"><div class="u-name">' + esc(u.name) + '</div><div class="u-meta">' + esc(u.email || u.uid) + '</div></div>' +
         '<div class="u-acts">' +
-          '<span class="tag ' + (u.isVip ? 'vip' : 'free') + '">' + (u.vipFree ? 'VIP' : (u.isVip ? 'פרו' : 'חינם')) + '</span>' +
+          '<span class="tag ' + (u.isVip ? 'vip' : 'free') + '">' + (u.vipFree ? 'VIP' : (u.activeSub ? 'פרו' : 'חינם')) + '</span>' +
           '<button type="button" class="mini-btn' + (u.vipFree ? ' off' : '') + '" data-vip-uid="' + esc(u.uid) + '" data-vip-cur="' + (u.vipFree ? '1' : '0') + '">' + (u.vipFree ? 'בטל VIP' : 'תן VIP') + '</button>' +
+          '<button type="button" class="mini-btn ok" data-ext-uid="' + esc(u.uid) + '">+30 יום</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function loadTickets(){
+    db.collection('support_tickets').orderBy('createdAt', 'desc').limit(100).get().then(function(qs){
+      var arr = [];
+      qs.forEach(function(doc){ arr.push(Object.assign({ id: doc.id }, doc.data())); });
+      state.tickets = arr;
+      var openC = arr.filter(function(t){ return t.status !== 'resolved'; }).length;
+      var bd = $('tk-badge');
+      if(openC > 0){ bd.textContent = openC; bd.classList.remove('hidden'); } else bd.classList.add('hidden');
+      renderTickets();
+    }).catch(function(err){
+      $('tk-list').innerHTML = '<div class="err-box">אין הרשאת קריאה לפניות עדיין — הדבק את חוקי האבטחה (לשונית «עוד»).</div>';
+    });
+  }
+
+  function renderTickets(){
+    var list = state.tickets.filter(function(t){ return state.tkFilter === 'all' || t.status !== 'resolved'; });
+    if(!list.length){ $('tk-list').innerHTML = '<div style="text-align:center;color:var(--muted);padding:16px;font-size:12.5px">אין פניות פתוחות 🎉</div>'; return; }
+    $('tk-list').innerHTML = list.map(function(t){
+      var resolved = t.status === 'resolved';
+      var dt = t.createdAt ? new Date(t.createdAt).toLocaleString('he-IL', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+      return '<div class="u-card col">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+          '<div class="u-info"><div class="u-name">' + esc(t.name || t.email || 'משתמש') + '</div><div class="u-meta">' + esc(t.email || t.uid || '') + (dt ? ' · ' + dt : '') + '</div></div>' +
+          '<span class="tag ' + (resolved ? 'vip' : 'open') + '">' + (resolved ? 'טופל' : 'פתוח') + '</span>' +
+        '</div>' +
+        '<div class="u-body">' + esc(t.message) + '</div>' +
+        '<div class="u-acts">' +
+          '<button type="button" class="mini-btn ' + (resolved ? '' : 'ok') + '" data-tk-tog="' + esc(t.id) + '" data-tk-st="' + (resolved ? 'open' : 'resolved') + '">' + (resolved ? 'פתח מחדש' : 'סמן כטופל') + '</button>' +
+          '<button type="button" class="mini-btn off" data-tk-del="' + esc(t.id) + '">מחק</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -456,13 +658,17 @@ service cloud.firestore {
       var rows = [];
       qs.forEach(function(doc){ rows.push(Object.assign({ code: doc.id }, doc.data())); });
       $('cp-list').innerHTML = rows.length ? rows.map(function(c){
-        return '<div class="u-card"><div class="u-info"><div class="u-name" dir="ltr" style="text-align:right">' + esc(c.code) + '</div><div class="u-meta">' + (c.value||0) + '% הנחה · ' + (c.active ? 'פעיל' : 'כבוי') + '</div></div>' +
+        return '<div class="u-card"><div class="u-info"><div class="u-name" dir="ltr" style="text-align:right">' + esc(c.code) + '</div><div class="u-meta">' + (c.value||0) + '% הנחה</div></div>' +
           '<button type="button" class="mini-btn off" data-del-cp="' + esc(c.code) + '">מחק</button></div>';
       }).join('') : '<div style="text-align:center;color:var(--muted);font-size:12px;padding:10px">אין קופונים עדיין</div>';
     }).catch(function(){});
   }
 
-  /* Interactions */
+  /* Toggle helpers */
+  ['ff-maaser','ff-checklist','ff-receipts','ff-maint','sw-banner','al-user','al-pay','al-fail','al-ticket'].forEach(function(id){
+    $(id).onclick = function(){ $(id).classList.toggle('on'); };
+  });
+
   $('btn-login').onclick = function(){
     var prov = new firebase.auth.GoogleAuthProvider();
     auth.signInWithPopup(prov).catch(function(){ auth.signInWithRedirect(prov); });
@@ -472,15 +678,11 @@ service cloud.firestore {
   $('sw-billing').onclick = function(){
     var next = !state.billing.enabled;
     if(next && !confirm('להפעיל עכשיו את מערכת הפרימיום במנטה+ באוויר?')) return;
-    state.billing.enabled = next;
-    renderBillingUI();
+    state.billing.enabled = next; renderBillingUI();
   };
-  $('sw-soft').onclick = function(){
-    state.billing.softLaunchNewUsersOnly = !(state.billing.softLaunchNewUsersOnly !== false);
-    renderBillingUI();
-  };
+  $('sw-soft').onclick = function(){ state.billing.softLaunchNewUsersOnly = !(state.billing.softLaunchNewUsersOnly !== false); renderBillingUI(); };
   $('btn-save-billing').onclick = function(){
-    var payload = {
+    db.collection('config').doc('billing').set({
       enabled: !!state.billing.enabled,
       softLaunchNewUsersOnly: state.billing.softLaunchNewUsersOnly !== false,
       trialDays: Number($('p-trial').value) || 14,
@@ -491,13 +693,20 @@ service cloud.firestore {
         family_monthly: { ils: Number($('p-family').value) || 29,   name: 'מסלול משפחתי',    sub: 'עד 3 מספרים על אותו תקציב' }
       },
       updatedAt: new Date().toISOString()
-    };
-    db.collection('config').doc('billing').set(payload, { merge: true })
-      .then(function(){ toast('הגדרות הפרימיום נשמרו ✓'); })
-      .catch(function(e){ toast('שגיאת הרשאה — הדבק Firestore Rules'); });
+    }, { merge: true }).then(function(){ toast('הגדרות הפרימיום נשמרו ✓'); }).catch(function(){ toast('עדכן Firestore Rules (בלשונית עוד)'); });
   };
 
-  $('sw-banner').onclick = function(){ $('sw-banner').classList.toggle('on'); };
+  $('btn-save-ff').onclick = function(){
+    db.collection('config').doc('features').set({
+      maaser: $('ff-maaser').classList.contains('on'),
+      checklist: $('ff-checklist').classList.contains('on'),
+      receipts: $('ff-receipts').classList.contains('on'),
+      maintenance: $('ff-maint').classList.contains('on'),
+      maintenanceMsg: ($('ff-maint-msg').value || '').trim(),
+      updatedAt: new Date().toISOString()
+    }, { merge: true }).then(function(){ toast('מתגי הפיצ׳רים עודכנו בזמן אמת ✓'); }).catch(function(){ toast('שגיאת הרשאה'); });
+  };
+
   $('btn-save-banner').onclick = function(){
     db.collection('config').doc('banner').set({
       enabled: $('sw-banner').classList.contains('on'),
@@ -506,8 +715,45 @@ service cloud.firestore {
       url: ($('bn-url').value || '').trim(),
       id: 'bn_' + Date.now(),
       updatedAt: new Date().toISOString()
-    }).then(function(){ toast('הבאנר עודכן ✓'); })
-      .catch(function(){ toast('שגיאת הרשאה — הדבק Firestore Rules'); });
+    }).then(function(){ toast('הבאנר עודכן ✓'); }).catch(function(){ toast('שגיאת הרשאה'); });
+  };
+
+  $('btn-send-bc').onclick = function(){
+    var title = ($('bc-title').value || '').trim();
+    var body = ($('bc-body').value || '').trim();
+    if(!title && !body){ toast('הזן כותרת או תוכן'); return; }
+    var docData = {
+      id: 'bc_' + Date.now(),
+      active: true,
+      segment: $('bc-seg').value,
+      title: title,
+      body: body,
+      cta: ($('bc-cta').value || '').trim(),
+      url: ($('bc-url').value || '').trim(),
+      createdAt: new Date().toISOString()
+    };
+    Promise.all([
+      db.collection('config').doc('broadcast').set(docData),
+      db.collection('broadcasts').add(docData)
+    ]).then(function(){
+      $('bc-title').value = ''; $('bc-body').value = '';
+      toast('ההודעה הממוקדת שוגרה ✓');
+    }).catch(function(){ toast('שגיאת הרשאה'); });
+  };
+  $('btn-clear-bc').onclick = function(){
+    db.collection('config').doc('broadcast').set({ active: false, updatedAt: new Date().toISOString() }, { merge: true })
+      .then(function(){ toast('ההודעה הפעילה כובתה'); });
+  };
+
+  $('btn-save-alerts').onclick = function(){
+    db.collection('config').doc('alerts').set({
+      newUser: $('al-user').classList.contains('on'),
+      newPayment: $('al-pay').classList.contains('on'),
+      paymentFailed: $('al-fail').classList.contains('on'),
+      newTicket: $('al-ticket').classList.contains('on'),
+      adminPhone: ($('al-phone').value || '').trim(),
+      updatedAt: new Date().toISOString()
+    }, { merge: true }).then(function(){ toast('העדפות ההתראות נשמרו ✓'); }).catch(function(){ toast('שגיאת הרשאה'); });
   };
 
   $('btn-add-coupon').onclick = function(){
@@ -515,62 +761,79 @@ service cloud.firestore {
     var val = Number($('cp-val').value) || 0;
     if(!code || val <= 0){ toast('הזן קוד וערך'); return; }
     db.collection('coupons').doc(code).set({ value: val, active: true, createdAt: new Date().toISOString() })
-      .then(function(){ $('cp-code').value = ''; toast('קופון נוצר ✓'); loadCoupons(); })
-      .catch(function(){ toast('שגיאת הרשאה'); });
+      .then(function(){ $('cp-code').value = ''; toast('קופון נוצר ✓'); loadCoupons(); });
   };
   $('cp-list').onclick = function(e){
     var b = e.target.closest('[data-del-cp]');
-    if(!b) return;
-    db.collection('coupons').doc(b.getAttribute('data-del-cp')).delete().then(function(){ toast('קופון נמחק'); loadCoupons(); });
+    if(b) db.collection('coupons').doc(b.getAttribute('data-del-cp')).delete().then(function(){ toast('קופון נמחק'); loadCoupons(); });
   };
 
   $('u-search').oninput = renderUsers;
   $('btn-reload-users').onclick = loadUsers;
+  $('u-filters').onclick = function(e){
+    var b = e.target.closest('[data-uf]'); if(!b) return;
+    state.uFilter = b.getAttribute('data-uf');
+    $('u-filters').querySelectorAll('.pill').forEach(function(p){ p.classList.toggle('active', p === b); });
+    renderUsers();
+  };
   $('u-list').onclick = function(e){
-    var b = e.target.closest('[data-vip-uid]');
-    if(!b) return;
-    var uid = b.getAttribute('data-vip-uid');
-    var nextVip = b.getAttribute('data-vip-cur') !== '1';
-    db.collection('users').doc(uid).set({ vipFree: nextVip, premiumUnlocked: nextVip }, { merge: true })
-      .then(function(){ toast(nextVip ? 'VIP הופעל ✓' : 'VIP בוטל'); loadUsers(); })
-      .catch(function(){ toast('שגיאת הרשאה'); });
+    var bv = e.target.closest('[data-vip-uid]');
+    if(bv){
+      var uid = bv.getAttribute('data-vip-uid'), next = bv.getAttribute('data-vip-cur') !== '1';
+      db.collection('users').doc(uid).set({ vipFree: next, premiumUnlocked: next }, { merge: true }).then(function(){ toast(next ? 'VIP הופעל ✓' : 'VIP בוטל'); loadUsers(); });
+      return;
+    }
+    var be = e.target.closest('[data-ext-uid]');
+    if(be){
+      var uid2 = be.getAttribute('data-ext-uid');
+      var end = firebase.firestore.Timestamp.fromDate(new Date(Date.now() + 30*86400000));
+      db.collection('users').doc(uid2).set({ trialEndsAt: end }, { merge: true }).then(function(){ toast('הניסיון הוארך ב-30 יום ✓'); });
+    }
   };
 
-  $('btn-copy-rules').onclick = function(){
-    navigator.clipboard.writeText($('rules-box').textContent).then(function(){ toast('חוקי האבטחה הועתקו ✓'); });
+  $('btn-reload-tickets').onclick = loadTickets;
+  $('tk-filters').onclick = function(e){
+    var b = e.target.closest('[data-tkf]'); if(!b) return;
+    state.tkFilter = b.getAttribute('data-tkf');
+    $('tk-filters').querySelectorAll('.pill').forEach(function(p){ p.classList.toggle('active', p === b); });
+    renderTickets();
   };
+  $('tk-list').onclick = function(e){
+    var bt = e.target.closest('[data-tk-tog]');
+    if(bt){
+      db.collection('support_tickets').doc(bt.getAttribute('data-tk-tog')).set({ status: bt.getAttribute('data-tk-st') }, { merge: true }).then(function(){ toast('סטטוס עודכן ✓'); loadTickets(); });
+      return;
+    }
+    var bd = e.target.closest('[data-tk-del]');
+    if(bd) db.collection('support_tickets').doc(bd.getAttribute('data-tk-del')).delete().then(function(){ toast('פנייה נמחקה'); loadTickets(); });
+  };
+
+  $('btn-copy-rules').onclick = function(){ navigator.clipboard.writeText($('rules-box').textContent).then(function(){ toast('חוקי האבטחה הועתקו ✓'); }); };
 
   document.querySelectorAll('.nav-btn').forEach(function(btn){
     btn.onclick = function(){
       var t = btn.getAttribute('data-tab');
       document.querySelectorAll('.nav-btn').forEach(function(x){ x.classList.toggle('active', x === btn); });
-      ['billing','users','banner','tools'].forEach(function(id){ $('tab-' + id).classList.toggle('hidden', id !== t); });
+      ['billing','users','control','tickets','more'].forEach(function(id){ $('tab-' + id).classList.toggle('hidden', id !== t); });
       if(t === 'users' && !state.users.length) loadUsers();
-      if(t === 'tools') loadCoupons();
+      if(t === 'tickets') loadTickets();
+      if(t === 'more') loadCoupons();
     };
   });
 
-
-
   auth.onAuthStateChanged(function(u){
     if(!u){
-      $('gate').classList.remove('hidden');
-      $('admin-app').classList.add('hidden');
-      $('admin-nav').classList.add('hidden');
-      return;
+      $('gate').classList.remove('hidden'); $('admin-app').classList.add('hidden'); $('admin-nav').classList.add('hidden'); return;
     }
     var em = (u.email || '').toLowerCase();
     if(ADMIN_EMAILS.indexOf(em) === -1){
-      $('gate-err').textContent = 'אין הרשאת ניהול לחשבון ' + em;
-      $('gate-err').classList.remove('hidden');
-      auth.signOut();
-      return;
+      $('gate-err').textContent = 'אין הרשאת ניהול לחשבון ' + em; $('gate-err').classList.remove('hidden'); auth.signOut(); return;
     }
-    $('gate').classList.add('hidden');
-    $('admin-app').classList.remove('hidden');
-    $('admin-nav').classList.remove('hidden');
+    $('gate').classList.add('hidden'); $('admin-app').classList.remove('hidden'); $('admin-nav').classList.remove('hidden');
     $('admin-email').textContent = em;
-    loadConfig();
+    loadAllConfig();
+    loadUsers();
+    loadTickets();
   });
 })();
 </script>
