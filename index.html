@@ -4933,6 +4933,10 @@ body.theme-light { background-color: var(--bg) !important; }
       </div>
       <div class="bug-modal-body">
         <p class="bug-modal-desc">אנחנו עובדים קשה לשפר את האפליקציה. אם נתקלתם בבאג, התנהגות מוזרה, או כל בעיה — שלחו לנו ונחזור אליכם.</p>
+      <div style="margin:0 0 12px;padding:11px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09)">
+        <textarea id="mnta-quick-ticket-msg" rows="2" placeholder="כתוב כאן בקצרה את התקלה או הרעיון..." style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.10);background:rgba(0,0,0,0.22);color:#fff;font-family:inherit;font-size:13px;outline:none;resize:none"></textarea>
+        <button id="mnta-quick-ticket-btn" type="button" onclick="window._mntaSendTicket && window._mntaSendTicket()" style="margin-top:8px;width:100%;padding:9px;border:none;border-radius:10px;background:linear-gradient(135deg,#34D399,#2DD4BF);color:#041A12;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer">שלח דיווח מהיר לצוות</button>
+      </div>
 
 <a class="bug-contact-card email-card" href="mailto:a4190656@gmail.com?subject=%D7%93%D7%99%D7%95%D7%95%D7%97%20%D7%AA%D7%A7%D7%9C%D7%94%20-%20MNTA%2B&body=%D7%A9%D7%9C%D7%95%D7%9D%2C%0A%D7%A0%D7%AA%D7%A7%D7%9C%D7%AA%D7%99%20%D7%91%D7%AA%D7%A7%D7%9C%D7%94%20%D7%94%D7%91%D7%90%D7%94%3A%0A%0A" target="_blank">
           <div class="bug-contact-icon">
@@ -21855,6 +21859,127 @@ window.mntaOnBack = function () {
       if(!window.db) return;
       window.db.collection('config').doc('banner').onSnapshot(function(snap){
         mountBanner(snap && snap.exists ? snap.data() : null);
+      }, function(){});
+    } catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
+
+
+<!-- ✦ MNTA+ Admin Live Hooks: Feature Flags, Targeted Broadcasts & Quick Tickets ✦ -->
+<style id="mnta-admin-hooks-css">
+  #mnta-maint-ov{
+    position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:#050811;color:#F8FAFC;direction:rtl;text-align:center;font-family:'Heebo',sans-serif;
+  }
+  #mnta-bc-ov{
+    position:fixed;inset:0;z-index:9994;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(2,6,18,0.72);backdrop-filter:blur(14px);direction:rtl;font-family:'Heebo',sans-serif;
+  }
+  .mbc-box{
+    width:100%;max-width:380px;padding:22px 20px;border-radius:22px;
+    background:linear-gradient(160deg,#0E172B,#080D1B);border:1px solid rgba(52,211,153,0.28);
+    box-shadow:0 24px 60px rgba(0,0,0,0.65);text-align:right;color:#F8FAFC;
+  }
+  body.theme-light .mbc-box{background:#FFFFFF;color:#0F172A;border-color:rgba(5,150,105,0.25)}
+</style>
+<script id="mnta-admin-hooks-js">
+(function(){
+  'use strict';
+  var ADMIN_EMAIL = 'a4190656@gmail.com';
+  function esc(s){ return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  /* 1. Quick Support Ticket submit -> Firestore support_tickets */
+  window._mntaSendTicket = function(){
+    var ta = document.getElementById('mnta-quick-ticket-msg');
+    var btn = document.getElementById('mnta-quick-ticket-btn');
+    var msg = (ta && ta.value || '').trim();
+    if(!msg){ if(window.toast) window.toast('כתוב הודעה קצרה לפני השליחה', 'error'); return; }
+    var u = null; try { u = window.auth && window.auth.currentUser; } catch(e){}
+    if(!window.db || !u){ if(window.toast) window.toast('יש להתחבר כדי לשלוח דיווח', 'error'); return; }
+    if(btn) btn.disabled = true;
+    window.db.collection('support_tickets').add({
+      uid: u.uid,
+      email: u.email || '',
+      name: u.displayName || '',
+      message: msg,
+      status: 'open',
+      createdAt: new Date().toISOString()
+    }).then(function(){
+      if(ta) ta.value = '';
+      if(btn) btn.disabled = false;
+      if(window.closeBugModal) window.closeBugModal();
+      if(window.toast) window.toast('הדיווח נשלח לצוות — תודה! ✓', 'success');
+    }).catch(function(){
+      if(btn) btn.disabled = false;
+      if(window.toast) window.toast('לא ניתן לשמור כרגע — נסה בוואטסאפ למטה', 'error');
+    });
+  };
+
+  /* 2. Feature Flags listener (config/features) */
+  function applyFeatures(f){
+    if(!f) return;
+    var mb = document.getElementById('mnta-maaser-wrap');
+    if(mb) mb.style.display = (f.maaser === false) ? 'none' : '';
+    var cb = document.getElementById('mnta-setup-bar-wrap');
+    if(cb && f.checklist === false) cb.style.display = 'none';
+    else if(cb) cb.style.display = '';
+    var rc = document.getElementById('receipt-scan-card') || document.querySelector('[onclick*="openReceiptScan"]');
+    if(rc && rc.closest) { var box = rc.closest('.card, .scan-card, div'); if(box && f.receipts === false) box.style.display = 'none'; }
+
+    var oldM = document.getElementById('mnta-maint-ov');
+    var curEmail = '';
+    try { curEmail = (window.auth && window.auth.currentUser && window.auth.currentUser.email || '').toLowerCase(); } catch(e){}
+    if(f.maintenance === true && curEmail !== ADMIN_EMAIL){
+      if(!oldM){
+        var m = document.createElement('div'); m.id = 'mnta-maint-ov';
+        m.innerHTML = '<div><div style="font-size:20px;font-weight:800;margin-bottom:8px">מנטה+ בתחזוקה קצרה</div><div style="font-size:14px;opacity:.7;max-width:300px;line-height:1.5">' + esc(f.maintenanceMsg || 'חוזרים תוך כמה דקות') + '</div></div>';
+        document.body.appendChild(m);
+      }
+    } else if(oldM){
+      oldM.remove();
+    }
+  }
+
+  /* 3. Targeted Broadcast listener (config/broadcast) */
+  function showBroadcast(bc, userDoc){
+    if(!bc || !bc.active || !bc.id) return;
+    try { if(localStorage.getItem('mnta_bc_seen_' + bc.id) === '1') return; } catch(e){}
+    var seg = bc.segment || 'all';
+    var isPro = window._mntaBilling && window._mntaBilling.isPro();
+    if(seg === 'free' && isPro) return;
+    if(seg === 'founders' && userDoc && userDoc.firstUseAt){
+      var ms = userDoc.firstUseAt.toMillis ? userDoc.firstUseAt.toMillis() : new Date(userDoc.firstUseAt).getTime();
+      if(Date.now() - ms < 14*86400000) return;
+    }
+    if(document.getElementById('mnta-bc-ov')) return;
+    var ov = document.createElement('div'); ov.id = 'mnta-bc-ov';
+    ov.innerHTML =
+      '<div class="mbc-box">' +
+        (bc.title ? '<div style="font-size:17px;font-weight:800;margin-bottom:6px">' + esc(bc.title) + '</div>' : '') +
+        '<div style="font-size:13.5px;opacity:.82;line-height:1.5;margin-bottom:16px">' + esc(bc.body) + '</div>' +
+        '<div style="display:flex;gap:8px">' +
+          (bc.url ? '<a href="' + esc(bc.url) + '" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:10px;border-radius:11px;background:linear-gradient(135deg,#34D399,#2DD4BF);color:#041A12;font-weight:800;font-size:13px;text-decoration:none">' + esc(bc.cta || 'לצפייה') + '</a>' : '') +
+          '<button type="button" id="mbc-ok" style="flex:1;padding:10px;border-radius:11px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:inherit;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer">הבנתי</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    ov.querySelector('#mbc-ok').onclick = function(){
+      try { localStorage.setItem('mnta_bc_seen_' + bc.id, '1'); } catch(e){}
+      ov.remove();
+    };
+  }
+
+  function boot(){
+    try {
+      if(!window.db) return;
+      window.db.collection('config').doc('features').onSnapshot(function(snap){
+        if(snap && snap.exists) applyFeatures(snap.data());
+      }, function(){});
+      window.db.collection('config').doc('broadcast').onSnapshot(function(snap){
+        if(snap && snap.exists) showBroadcast(snap.data(), null);
       }, function(){});
     } catch(e){}
   }
