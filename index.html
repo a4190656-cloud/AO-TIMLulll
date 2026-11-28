@@ -6297,9 +6297,9 @@ body.theme-light { background-color: var(--bg) !important; }
         .msu-x:active{background:rgba(255,255,255,0.10);color:#fff}
         .msu-prog-row{display:flex;align-items:center;gap:12px;margin-top:13px}
         .msu-prog-lbl{font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:#34D399;white-space:nowrap}
-        .msu-list{padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}
+        .msu-list{flex:1;min-height:0;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}
         .msu-item{
-          display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;
+          flex-shrink:0;display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;
           background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
           transition:background .16s,border-color .16s;
         }
@@ -20458,7 +20458,7 @@ body.theme-light .rc-why.lump{color:#6b4fd0}
         return b.commit().then(function(){ done += chunk.length; });
       });
     }, Promise.resolve()).then(function(){
-      S.saving = false; save({lastImport: Date.now(), lastCount: done});
+      S.saving = false; save({lastImport: Date.now(), lastCount: done}); if(window._mntaSetupChecklist) window._mntaSetupChecklist.render();
       toast((done === 1 ? 'נוספה תנועה אחת' : 'נוספו ' + done + ' תנועות') + ' ✓', 'success'); stepDone(done);
     }, function(e){
       S.saving = false; console.error('[import] save', e);
@@ -20478,7 +20478,7 @@ body.theme-light .rc-why.lump{color:#6b4fd0}
   /* ── תזכורת חודשית לייבוא ── */
   function remMode(){ try{ return window._mntaReminders && window._mntaReminders.mode ? window._mntaReminders.mode() : 'none'; }catch(e){ return 'none'; } }
   function setReminder(on, day){
-    save({remOn: !!on, remDay: Math.min(28, Math.max(1, day || 10)), remPromptKey: on ? monthKey(new Date()) : null});
+    save({remOn: !!on, remDay: Math.min(28, Math.max(1, day || 10)), remPromptKey: on ? monthKey(new Date()) : null}); if(window._mntaSetupChecklist) window._mntaSetupChecklist.render();
     try{ if(window._mntaReminders && window._mntaReminders.importResync) window._mntaReminders.importResync(); }catch(e){}
     toast(on ? 'מעולה, אזכיר לך ב-' + (st().remDay) + ' לכל חודש ✓' : 'התזכורת לייבוא כבויה', on ? 'success' : 'info');
   }
@@ -20972,7 +20972,8 @@ window.mntaOnBack = function () {
     if(fill) fill.style.width = Math.round((res.doneCount / res.total) * 100) + '%';
     if(!listEl) return;
 
-    listEl.innerHTML = res.items.map(function(it){
+    var ordered = res.items.slice().sort(function(a, b){ return (a.done === b.done) ? 0 : (a.done ? 1 : -1); });
+    listEl.innerHTML = ordered.map(function(it){
       var statusHtml = it.done
         ? '<div class="msu-done-badge" aria-label="בוצע">' + ICONS.check + '</div>'
         : '<span class="msu-go-badge">' + it.cta + ICONS.arrowLeft + '</span>';
@@ -21063,6 +21064,8 @@ window.mntaOnBack = function () {
   } else {
     renderBar();
   }
+  window.addEventListener('focus', renderBar);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) renderBar(); });
 })();
 </script>
 
