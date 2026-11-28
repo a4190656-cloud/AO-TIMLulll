@@ -6206,6 +6206,213 @@ body.theme-light { background-color: var(--bg) !important; }
         </button>
       </div>
 
+      <!-- ✦ מה נשאר לעשות — עיצוב פינטק נקי (ללא אמוג'ים, אייקוני SVG וטבעת התקדמות) ✦ -->
+      <style id="mnta-setup-css">
+        #mnta-setup-bar-wrap{margin-bottom:14px}
+        #mnta-setup-bar-wrap.hidden{display:none!important}
+        .msu-bar{
+          position:relative;overflow:hidden;width:100%;display:flex;flex-direction:column;gap:10px;
+          padding:13px 15px 12px;border-radius:18px;cursor:pointer;direction:rtl;text-align:right;
+          background:linear-gradient(145deg,rgba(14,22,42,0.88),rgba(8,13,26,0.92));
+          border:1px solid rgba(255,255,255,0.09);
+          box-shadow:0 8px 26px rgba(0,0,0,0.32),inset 0 1px 0 rgba(255,255,255,0.07);
+          transition:transform .16s ease,border-color .18s ease,background .18s ease;
+          -webkit-tap-highlight-color:transparent;
+          font-family:'Heebo','Assistant',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+        }
+        .msu-bar::before{
+          content:'';position:absolute;top:0;left:12%;right:12%;height:1px;
+          background:linear-gradient(90deg,transparent,rgba(0,229,255,0.38),transparent);
+        }
+        .msu-bar:active{transform:scale(0.985);border-color:rgba(0,229,255,0.28)}
+        .msu-bar-top{display:flex;align-items:center;gap:12px;width:100%}
+        .msu-ring-wrap{
+          position:relative;width:38px;height:38px;flex-shrink:0;
+          display:flex;align-items:center;justify-content:center;
+        }
+        .msu-ring-svg{width:38px;height:38px;transform:rotate(-90deg)}
+        .msu-ring-bg{fill:rgba(255,255,255,0.03);stroke:rgba(255,255,255,0.10);stroke-width:2.6}
+        .msu-ring-fg{fill:none;stroke:url(#msuRingGrad);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .45s cubic-bezier(.22,1,.36,1)}
+        .msu-ring-inner{
+          position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+          color:#34D399;
+        }
+        .msu-bar-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+        .msu-bar-title{font-size:14px;font-weight:700;color:#F8FAFC;letter-spacing:-0.15px;line-height:1.25}
+        .msu-bar-sub{font-size:11.5px;font-weight:500;color:rgba(226,232,240,0.52);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+        .msu-bar-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+        .msu-bar-pill{
+          font-family:'Heebo',system-ui,sans-serif;font-variant-numeric:tabular-nums;
+          font-size:11.5px;font-weight:700;color:#38BDF8;padding:4px 10px;border-radius:999px;
+          background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.22);white-space:nowrap;
+        }
+        .msu-bar-chev{color:rgba(226,232,240,0.38);display:flex;align-items:center;flex-shrink:0}
+        .msu-track{width:100%;height:3.5px;border-radius:999px;background:rgba(255,255,255,0.07);overflow:hidden}
+        .msu-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38BDF8,#34D399);transition:width .4s cubic-bezier(.22,1,.36,1)}
+
+        /* Light theme — home bar */
+        body.theme-light .msu-bar{
+          background:linear-gradient(145deg,#FFFFFF,#F8FAFC);
+          border:1px solid rgba(15,23,42,0.09);
+          box-shadow:0 4px 18px rgba(15,23,42,0.05),inset 0 1px 0 rgba(255,255,255,0.9);
+        }
+        body.theme-light .msu-bar::before{background:linear-gradient(90deg,transparent,rgba(37,99,235,0.22),transparent)}
+        body.theme-light .msu-ring-bg{fill:rgba(15,23,42,0.02);stroke:rgba(15,23,42,0.09)}
+        body.theme-light .msu-ring-inner{color:#059669}
+        body.theme-light .msu-bar-title{color:#0F172A}
+        body.theme-light .msu-bar-sub{color:rgba(15,23,42,0.55)}
+        body.theme-light .msu-bar-pill{color:#2563EB;background:rgba(37,99,235,0.08);border-color:rgba(37,99,235,0.18)}
+        body.theme-light .msu-bar-chev{color:rgba(15,23,42,0.35)}
+        body.theme-light .msu-track{background:rgba(15,23,42,0.07)}
+        body.theme-light .msu-fill{background:linear-gradient(90deg,#2563EB,#10B981)}
+
+        /* Bottom Sheet Overlay */
+        #mnta-setup-overlay{
+          position:fixed;inset:0;z-index:9990;display:flex;align-items:flex-end;justify-content:center;
+          background:rgba(2,6,18,0.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+          opacity:0;transition:opacity .24s ease;direction:rtl;
+          font-family:'Heebo','Assistant',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+        }
+        #mnta-setup-overlay.open{opacity:1}
+        .msu-sheet{
+          width:100%;max-width:480px;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;
+          background:linear-gradient(180deg,#0C1324 0%,#070B16 100%);
+          border:1px solid rgba(255,255,255,0.09);border-bottom:none;border-radius:26px 26px 0 0;
+          box-shadow:0 -20px 64px rgba(0,0,0,0.68);
+          transform:translateY(100%);transition:transform .32s cubic-bezier(.22,1.08,.36,1);
+        }
+        #mnta-setup-overlay.open .msu-sheet{transform:translateY(0)}
+        .msu-head{padding:0 20px 15px;border-bottom:1px solid rgba(255,255,255,0.07);position:relative;flex-shrink:0}
+        .msu-head::before{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.45),transparent)}
+        .msu-drag{width:36px;height:4px;border-radius:999px;background:rgba(255,255,255,0.14);margin:12px auto 13px}
+        .msu-hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+        .msu-htitle{font-size:18px;font-weight:800;color:#F8FAFC;letter-spacing:-0.25px}
+        .msu-hsub{font-size:12.5px;font-weight:400;color:rgba(226,232,240,0.52);margin-top:3px;line-height:1.4}
+        .msu-x{
+          width:32px;height:32px;border-radius:10px;flex-shrink:0;cursor:pointer;
+          border:1px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);
+          color:rgba(226,232,240,0.55);display:flex;align-items:center;justify-content:center;
+          transition:background .15s,color .15s;
+        }
+        .msu-x:active{background:rgba(255,255,255,0.10);color:#fff}
+        .msu-prog-row{display:flex;align-items:center;gap:12px;margin-top:13px}
+        .msu-prog-lbl{font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:#34D399;white-space:nowrap}
+        .msu-list{padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:8px}
+        .msu-item{
+          display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;
+          background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+          transition:background .16s,border-color .16s;
+        }
+        .msu-item.done{
+          background:rgba(16,185,129,0.055);border-color:rgba(16,185,129,0.18);
+        }
+        .msu-item-main{
+          flex:1;min-width:0;display:flex;align-items:center;gap:12px;cursor:pointer;
+          background:none;border:none;padding:0;text-align:right;font-family:inherit;color:inherit;
+          -webkit-tap-highlight-color:transparent;
+        }
+        .msu-item-ico{
+          width:38px;height:38px;border-radius:12px;flex-shrink:0;
+          display:flex;align-items:center;justify-content:center;
+          border:1px solid rgba(255,255,255,0.08);
+        }
+        .msu-ico-cyan{background:rgba(56,189,248,0.10);color:#38BDF8;border-color:rgba(56,189,248,0.20)}
+        .msu-ico-violet{background:rgba(167,139,250,0.10);color:#A78BFA;border-color:rgba(167,139,250,0.20)}
+        .msu-ico-emerald{background:rgba(52,211,153,0.10);color:#34D399;border-color:rgba(52,211,153,0.20)}
+        .msu-ico-blue{background:rgba(96,165,250,0.10);color:#60A5FA;border-color:rgba(96,165,250,0.20)}
+        .msu-ico-amber{background:rgba(251,191,36,0.10);color:#FBBF24;border-color:rgba(251,191,36,0.20)}
+        .msu-ico-teal{background:rgba(45,212,191,0.10);color:#2DD4BF;border-color:rgba(45,212,191,0.20)}
+        .msu-ico-indigo{background:rgba(129,140,248,0.10);color:#818CF8;border-color:rgba(129,140,248,0.20)}
+        .msu-ico-pink{background:rgba(244,114,182,0.10);color:#F472B6;border-color:rgba(244,114,182,0.20)}
+        .msu-ico-sky{background:rgba(56,189,248,0.10);color:#38BDF8;border-color:rgba(56,189,248,0.20)}
+        .msu-ico-rose{background:rgba(251,113,133,0.10);color:#FB7185;border-color:rgba(251,113,133,0.20)}
+        .msu-item.done .msu-item-ico{background:rgba(16,185,129,0.11);color:#34D399;border-color:rgba(16,185,129,0.25)}
+
+        .msu-item-txt{flex:1;min-width:0}
+        .msu-item-t{font-size:13.5px;font-weight:700;color:#F8FAFC;line-height:1.3}
+        .msu-item.done .msu-item-t{color:#E2E8F0;opacity:0.86}
+        .msu-item-s{font-size:11.5px;font-weight:400;color:rgba(226,232,240,0.48);margin-top:2px;line-height:1.38}
+
+        .msu-item-act{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+        .msu-go-badge{
+          display:inline-flex;align-items:center;gap:4px;
+          font-size:11.5px;font-weight:700;color:#38BDF8;padding:5px 10px;border-radius:9px;
+          background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.22);white-space:nowrap;
+          transition:background .15s;
+        }
+        .msu-done-badge{
+          width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:rgba(16,185,129,0.15);border:1.5px solid rgba(52,211,153,0.55);color:#34D399;
+        }
+        .msu-skip-btn{
+          background:none;border:none;padding:2px 2px;cursor:pointer;font-family:inherit;
+          font-size:10.5px;font-weight:500;color:rgba(226,232,240,0.34);white-space:nowrap;
+          -webkit-tap-highlight-color:transparent;
+        }
+        .msu-skip-btn:active{color:rgba(226,232,240,0.72)}
+
+        /* Sheet Light Theme */
+        body.theme-light #mnta-setup-overlay{background:rgba(15,23,42,0.34)}
+        body.theme-light .msu-sheet{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);border-color:rgba(15,23,42,0.08);box-shadow:0 -18px 52px rgba(15,23,42,0.16)}
+        body.theme-light .msu-head{border-bottom-color:rgba(15,23,42,0.07)}
+        body.theme-light .msu-drag{background:rgba(15,23,42,0.13)}
+        body.theme-light .msu-htitle{color:#0F172A}
+        body.theme-light .msu-hsub{color:rgba(15,23,42,0.55)}
+        body.theme-light .msu-x{background:rgba(15,23,42,0.04);border-color:rgba(15,23,42,0.09);color:rgba(15,23,42,0.55)}
+        body.theme-light .msu-prog-lbl{color:#059669}
+        body.theme-light .msu-item{background:#FFFFFF;border-color:rgba(15,23,42,0.08);box-shadow:0 1px 4px rgba(15,23,42,0.03)}
+        body.theme-light .msu-item.done{background:rgba(16,185,129,0.05);border-color:rgba(16,185,129,0.22)}
+        body.theme-light .msu-ico-cyan{background:rgba(2,132,199,0.08);color:#0284C7;border-color:rgba(2,132,199,0.16)}
+        body.theme-light .msu-ico-violet{background:rgba(124,58,237,0.08);color:#7C3AED;border-color:rgba(124,58,237,0.16)}
+        body.theme-light .msu-ico-emerald{background:rgba(5,150,105,0.08);color:#059669;border-color:rgba(5,150,105,0.16)}
+        body.theme-light .msu-ico-blue{background:rgba(37,99,235,0.08);color:#2563EB;border-color:rgba(37,99,235,0.16)}
+        body.theme-light .msu-ico-amber{background:rgba(217,119,6,0.08);color:#D97706;border-color:rgba(217,119,6,0.16)}
+        body.theme-light .msu-ico-teal{background:rgba(13,148,136,0.08);color:#0D9488;border-color:rgba(13,148,136,0.16)}
+        body.theme-light .msu-ico-indigo{background:rgba(79,70,229,0.08);color:#4F46E5;border-color:rgba(79,70,229,0.16)}
+        body.theme-light .msu-ico-pink{background:rgba(219,39,119,0.08);color:#DB2777;border-color:rgba(219,39,119,0.16)}
+        body.theme-light .msu-ico-sky{background:rgba(2,132,199,0.08);color:#0284C7;border-color:rgba(2,132,199,0.16)}
+        body.theme-light .msu-ico-rose{background:rgba(225,29,72,0.08);color:#E11D48;border-color:rgba(225,29,72,0.16)}
+        body.theme-light .msu-item.done .msu-item-ico{background:rgba(5,150,105,0.09);color:#059669;border-color:rgba(5,150,105,0.22)}
+        body.theme-light .msu-item-t{color:#0F172A}
+        body.theme-light .msu-item.done .msu-item-t{color:#334155}
+        body.theme-light .msu-item-s{color:rgba(15,23,42,0.54)}
+        body.theme-light .msu-go-badge{color:#2563EB;background:rgba(37,99,235,0.07);border-color:rgba(37,99,235,0.18)}
+        body.theme-light .msu-done-badge{background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.45);color:#059669}
+        body.theme-light .msu-skip-btn{color:rgba(15,23,42,0.40)}
+      </style>
+      <div id="mnta-setup-bar-wrap" class="rise d3">
+        <button id="btn-mnta-setup-bar" class="msu-bar" type="button" onclick="window._mntaSetupChecklist && window._mntaSetupChecklist.open()">
+          <div class="msu-bar-top">
+            <div class="msu-ring-wrap" aria-hidden="true">
+              <svg class="msu-ring-svg" viewBox="0 0 38 38">
+                <defs>
+                  <linearGradient id="msuRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="100%" stop-color="#34D399"/>
+                  </linearGradient>
+                </defs>
+                <circle class="msu-ring-bg" cx="19" cy="19" r="16"/>
+                <circle id="mnta-setup-ring" class="msu-ring-fg" cx="19" cy="19" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+              </svg>
+              <div class="msu-ring-inner">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </div>
+            <div class="msu-bar-meta">
+              <span class="msu-bar-title">מה נשאר לעשות</span>
+              <span id="mnta-setup-sub" class="msu-bar-sub">השלמת הגדרות להתנהלות מדויקת</span>
+            </div>
+            <div class="msu-bar-right">
+              <span id="mnta-setup-pill" class="msu-bar-pill">0 מתוך 10</span>
+              <span class="msu-bar-chev">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="msu-track"><div id="mnta-setup-fill" class="msu-fill" style="width:0%"></div></div>
+        </button>
+      </div>
+
       <!-- ✦ כפתור סריקת מסמכים — מתחת ליתרה ✦ -->
       <div style="margin-bottom:18px" class="rise d3">
         <button id="btn-scan-doc" class="scan-doc-btn" type="button">
@@ -9237,71 +9444,179 @@ body.theme-light #evx-panel{background:#fff}
     code: 'ILS', symbol: '₪', rate: 1, name: 'שקל ישראלי'
   };
 
-  /* Static fallback rates — foreign units per 1 ILS (e.g. USD: ₪1 ≈ $0.27) */
+  /* Offline fallback rates — foreign units per 1 ILS (updated live on load & background) */
   var _currencyList = [
     { code:'ILS',  symbol:'₪',  name:'שקל ישראלי',       flag:'🇮🇱', rate:1       },
-    { code:'USD',  symbol:'$',  name:'דולר אמריקאי',      flag:'🇺🇸', rate:0.270   },
-    { code:'EUR',  symbol:'€',  name:'אירו',               flag:'🇪🇺', rate:0.247   },
-    { code:'GBP',  symbol:'£',  name:'פאונד בריטי',       flag:'🇬🇧', rate:0.213   },
-    { code:'JPY',  symbol:'¥',  name:'ין יפני',            flag:'🇯🇵', rate:40.50   },
-    { code:'CHF',  symbol:'Fr', name:'פרנק שוויצרי',      flag:'🇨🇭', rate:0.238   },
-    { code:'CAD',  symbol:'C$', name:'דולר קנדי',          flag:'🇨🇦', rate:0.364   },
-    { code:'AUD',  symbol:'A$', name:'דולר אוסטרלי',       flag:'🇦🇺', rate:0.408   },
-    { code:'AED',  symbol:'د.إ',name:'דירהם אמירויות',    flag:'🇦🇪', rate:0.992   },
-    { code:'JOD',  symbol:'JD', name:'דינר ירדני',         flag:'🇯🇴', rate:0.192   },
-    { code:'EGP',  symbol:'E£', name:'לירה מצרית',         flag:'🇪🇬', rate:13.00   },
-    { code:'PLN',  symbol:'zł', name:'זלוטי פולני',        flag:'🇵🇱', rate:1.042   },
-    { code:'SEK',  symbol:'kr', name:'כתר שוודי',          flag:'🇸🇪', rate:2.86    },
-    { code:'TRY',  symbol:'₺',  name:'לירה טורקית',        flag:'🇹🇷', rate:8.93    },
-    { code:'BRL',  symbol:'R$', name:'ריאל ברזילאי',       flag:'🇧🇷', rate:1.39    },
-    { code:'CNY',  symbol:'¥',  name:'יואן סיני',          flag:'🇨🇳', rate:1.96    },
-    { code:'INR',  symbol:'₹',  name:'רופי הודי',          flag:'🇮🇳', rate:22.70   },
-    { code:'MXN',  symbol:'$',  name:'פסו מקסיקאי',       flag:'🇲🇽', rate:4.76    },
-    { code:'SGD',  symbol:'S$', name:'דולר סינגפורי',      flag:'🇸🇬', rate:0.357   },
-    { code:'KRW',  symbol:'₩',  name:'וון דרום קוריאני',  flag:'🇰🇷', rate:357.0   },
-    { code:'RUB',  symbol:'₽',  name:'רובל רוסי',           flag:'🇷🇺', rate:24.50   },
-    { code:'SAR',  symbol:'SR', name:'ריאל סעודי',           flag:'🇸🇦', rate:1.012   },
-    { code:'KWD',  symbol:'KD', name:'דינר כוויתי',          flag:'🇰🇼', rate:0.083   },
-    { code:'NOK',  symbol:'kr', name:'כתר נורבגי',           flag:'🇳🇴', rate:2.91    },
+    { code:'USD',  symbol:'$',  name:'דולר אמריקאי',      flag:'🇺🇸', rate:0.2994  },
+    { code:'EUR',  symbol:'€',  name:'אירו',               flag:'🇪🇺', rate:0.2731  },
+    { code:'GBP',  symbol:'£',  name:'פאונד בריטי',       flag:'🇬🇧', rate:0.2286  },
+    { code:'JPY',  symbol:'¥',  name:'ין יפני',            flag:'🇯🇵', rate:47.62   },
+    { code:'CHF',  symbol:'Fr', name:'פרנק שוויצרי',      flag:'🇨🇭', rate:0.2508  },
+    { code:'CAD',  symbol:'C$', name:'דולר קנדי',          flag:'🇨🇦', rate:0.4289  },
+    { code:'AUD',  symbol:'A$', name:'דולר אוסטרלי',       flag:'🇦🇺', rate:0.4508  },
+    { code:'AED',  symbol:'د.إ',name:'דירהם אמירויות',    flag:'🇦🇪', rate:1.100   },
+    { code:'JOD',  symbol:'JD', name:'דינר ירדני',         flag:'🇯🇴', rate:0.212   },
+    { code:'EGP',  symbol:'E£', name:'לירה מצרית',         flag:'🇪🇬', rate:14.80   },
+    { code:'PLN',  symbol:'zł', name:'זלוטי פולני',        flag:'🇵🇱', rate:1.180   },
+    { code:'SEK',  symbol:'kr', name:'כתר שוודי',          flag:'🇸🇪', rate:3.16    },
+    { code:'TRY',  symbol:'₺',  name:'לירה טורקית',        flag:'🇹🇷', rate:10.50   },
+    { code:'BRL',  symbol:'R$', name:'ריאל ברזילאי',       flag:'🇧🇷', rate:1.757   },
+    { code:'CNY',  symbol:'¥',  name:'יואן סיני',          flag:'🇨🇳', rate:2.00    },
+    { code:'INR',  symbol:'₹',  name:'רופי הודי',          flag:'🇮🇳', rate:27.82   },
+    { code:'MXN',  symbol:'$',  name:'פסו מקסיקאי',       flag:'🇲🇽', rate:5.77    },
+    { code:'SGD',  symbol:'S$', name:'דולר סינגפורי',      flag:'🇸🇬', rate:0.402   },
+    { code:'KRW',  symbol:'₩',  name:'וון דרום קוריאני',  flag:'🇰🇷', rate:402.5   },
+    { code:'RUB',  symbol:'₽',  name:'רובל רוסי',           flag:'🇷🇺', rate:29.50   },
+    { code:'SAR',  symbol:'SR', name:'ריאל סעודי',           flag:'🇸🇦', rate:1.123   },
+    { code:'KWD',  symbol:'KD', name:'דינר כוויתי',          flag:'🇰🇼', rate:0.092   },
+    { code:'NOK',  symbol:'kr', name:'כתר נורבגי',           flag:'🇳🇴', rate:2.96    },
   ];
 
-  /* Try to fetch live rates — stores as: rate = foreign units per 1 ILS */
-  function _fetchLiveRates(){
-    fetch('https://open.er-api.com/v6/latest/ILS')
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        if(!data || !data.rates) return;
-        /* API returns: 1 ILS = data.rates[CODE] foreign units */
-        _currencyList.forEach(function(c){
-          if(c.code === 'ILS') return;
-          var r = data.rates[c.code];
-          if(r && r > 0) c.rate = r; /* foreign per 1 ILS */
-        });
-        /* עדכן rate של המטבע הנוכחי אם לא שקל */
-        if(_currency.code !== 'ILS'){
-          var cur = _currencyList.find(function(x){ return x.code === _currency.code; });
-          if(cur){
-            _currency.rate = cur.rate;
-            try { localStorage.setItem('ao_currency', JSON.stringify(_currency)); } catch(e){}
-            renderAll();
-          }
-        }
-      })
-      .catch(function(){/* silent — use static rates */});
+  var _fxMeta = { updatedAt: 0, source: '', usdToIls: 3.34 };
+  var _fxFetchInFlight = false;
+  var _FX_CACHE_KEY = 'ao_fx_rates_cache_v1';
+  var _FX_TTL_MS = 30 * 60 * 1000;
+
+  function _formatCurrencyRateLabel(c){
+    if(c.code === 'ILS') return 'מטבע הבסיס';
+    var r = Number(c.rate);
+    if(!r || r <= 0) return '';
+    if(r < 1){
+      var ilsPerUnit = 1 / r;
+      return c.symbol + '1 = ₪' + ilsPerUnit.toFixed(ilsPerUnit >= 10 ? 2 : 3);
+    }
+    return '₪1 = ' + c.symbol + r.toFixed(r >= 100 ? 1 : 2);
   }
 
-  var isUSD = false, exchangeRate = 3.7; /* legacy compat — kept so existing code doesn't break */
+  function _fxHeaderSummary(){
+    var usd = _currencyList.find(function(x){ return x.code === 'USD'; });
+    var usdIls = (usd && usd.rate > 0) ? (1 / usd.rate) : _fxMeta.usdToIls;
+    var parts = ['שער חי', '$1 = ₪' + usdIls.toFixed(2)];
+    if(_fxMeta.updatedAt){
+      try {
+        var d = new Date(_fxMeta.updatedAt);
+        var hh = String(d.getHours()).padStart(2,'0');
+        var mm = String(d.getMinutes()).padStart(2,'0');
+        parts.push('עודכן ' + hh + ':' + mm);
+      } catch(e){}
+    }
+    return parts.join(' · ');
+  }
 
-  /* ── טעינת מטבע שמור ── */
+  function _applyRatesMap(ratesMap, source, updatedAt, skipSave){
+    if(!ratesMap) return false;
+    var changed = false;
+    _currencyList.forEach(function(c){
+      if(c.code === 'ILS') return;
+      var r = Number(ratesMap[c.code] || ratesMap[c.code.toLowerCase()]);
+      if(r && isFinite(r) && r > 0){
+        if(Math.abs(c.rate - r) > 1e-6) changed = true;
+        c.rate = r;
+      }
+    });
+    var usdObj = _currencyList.find(function(x){ return x.code === 'USD'; });
+    if(usdObj && usdObj.rate > 0){
+      exchangeRate = Number((1 / usdObj.rate).toFixed(4));
+      _fxMeta.usdToIls = exchangeRate;
+    }
+    _fxMeta.updatedAt = updatedAt || Date.now();
+    _fxMeta.source = source || _fxMeta.source || 'live';
+    if(!skipSave){
+      try {
+        var saveMap = {};
+        _currencyList.forEach(function(c){ if(c.code !== 'ILS') saveMap[c.code] = c.rate; });
+        localStorage.setItem(_FX_CACHE_KEY, JSON.stringify({
+          rates: saveMap,
+          updatedAt: _fxMeta.updatedAt,
+          source: _fxMeta.source
+        }));
+      } catch(e){}
+    }
+    if(_currency.code !== 'ILS'){
+      var cur = _currencyList.find(function(x){ return x.code === _currency.code; });
+      if(cur){
+        _currency.rate = cur.rate;
+        try { localStorage.setItem('ao_currency', JSON.stringify(_currency)); } catch(e){}
+      }
+    }
+    if(typeof _refreshOpenCurrencySheet === 'function') _refreshOpenCurrencySheet();
+    return changed;
+  }
+
+  function _fetchLiveRates(force){
+    if(_fxFetchInFlight) return Promise.resolve();
+    if(!force && _fxMeta.updatedAt && (Date.now() - _fxMeta.updatedAt) < _FX_TTL_MS){
+      return Promise.resolve();
+    }
+    _fxFetchInFlight = true;
+    var sources = [
+      {
+        name: 'open.er-api',
+        url: 'https://open.er-api.com/v6/latest/ILS',
+        parse: function(d){ return (d && d.rates && d.rates.USD) ? d.rates : null; }
+      },
+      {
+        name: 'frankfurter',
+        url: 'https://api.frankfurter.dev/v1/latest?base=ILS',
+        parse: function(d){ return (d && d.rates && d.rates.USD) ? d.rates : null; }
+      },
+      {
+        name: 'jsdelivr-fx',
+        url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/ils.json',
+        parse: function(d){ return (d && d.ils && d.ils.usd) ? d.ils : null; }
+      }
+    ];
+    function tryIdx(i){
+      if(i >= sources.length){ _fxFetchInFlight = false; return Promise.resolve(false); }
+      var s = sources[i];
+      return fetch(s.url, { cache: 'no-store' })
+        .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(data){
+          var map = s.parse(data);
+          if(!map) throw new Error('empty rates');
+          _applyRatesMap(map, s.name, Date.now(), false);
+          _fxFetchInFlight = false;
+          if(typeof renderAll === 'function'){ try { renderAll(); } catch(e){} }
+          return true;
+        })
+        .catch(function(){ return tryIdx(i + 1); });
+    }
+    return tryIdx(0);
+  }
+
+  var isUSD = false, exchangeRate = 3.34;
+
   (function(){
+    try {
+      var fxRaw = localStorage.getItem(_FX_CACHE_KEY);
+      if(fxRaw){
+        var fxObj = JSON.parse(fxRaw);
+        if(fxObj && fxObj.rates){
+          _applyRatesMap(fxObj.rates, fxObj.source || 'cache', fxObj.updatedAt || 0, true);
+        }
+      }
+    } catch(e){}
     try {
       var saved = localStorage.getItem('ao_currency');
       if(saved){
         var obj = JSON.parse(saved);
-        if(obj && obj.code) _currency = obj;
+        if(obj && obj.code){
+          var freshCur = _currencyList.find(function(x){ return x.code === obj.code; });
+          if(freshCur) obj.rate = freshCur.rate;
+          _currency = obj;
+        }
       }
     } catch(e){}
+    setTimeout(function(){ _fetchLiveRates(true); }, 150);
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible') _fetchLiveRates(false);
+    });
+    setInterval(function(){
+      if(document.visibilityState === 'visible') _fetchLiveRates(false);
+    }, _FX_TTL_MS);
   })();
+  window._fxState = function(){ return { meta: _fxMeta, currency: _currency, exchangeRate: exchangeRate }; };
+  window._fetchLiveRates = _fetchLiveRates;
 
   function fmt(n){
     var num = Number(n||0);
@@ -9781,6 +10096,48 @@ body.theme-light #evx-panel{background:#fff}
   function calcBal(){ return calcIncome()-calcFixedExp()-calcVarExp(); }
   window._calcBal = calcBal;
   window._fixedLists = function(){ return {inc: fixedIncomes.slice(), exp: fixedExpenses.slice()}; };
+  window._mntaSetupState = function(){
+    var impDone = false, impRemDone = false;
+    try {
+      var impS = JSON.parse(localStorage.getItem('mnta_import_v1') || '{}');
+      impDone = !!impS.lastImport;
+      impRemDone = !!impS.remOn;
+    } catch(e){}
+    var resetSaved = false;
+    try { resetSaved = localStorage.getItem('mnta_reset_day_set') === '1'; } catch(e){}
+    var notifDone = false;
+    try {
+      var remS = JSON.parse(localStorage.getItem('_ao_reminders') || '{}');
+      if(remS && remS.on) notifDone = true;
+      else if(typeof Notification !== 'undefined' && Notification.permission === 'granted') notifDone = true;
+    } catch(e){}
+    var hasBudgetOrCustomCat = false;
+    try {
+      if(Array.isArray(userCategories) && userCategories.length > 0){
+        hasBudgetOrCustomCat = userCategories.some(function(c){ return Number(c && c.budget || 0) > 0; }) || userCategories.length > 0;
+      }
+    } catch(e){}
+    var hasEvent = false;
+    try { hasEvent = Array.isArray(window._evList) && window._evList.length > 0; } catch(e){}
+    var hasDisplayPrefs = false;
+    try {
+      hasDisplayPrefs = !!localStorage.getItem('_ao_theme') || !!localStorage.getItem('ao_currency') || localStorage.getItem('mnta_prefs_seen') === '1';
+    } catch(e){}
+    var hasInvited = false;
+    try { hasInvited = localStorage.getItem('mnta_setup_invited') === '1'; } catch(e){}
+    return {
+      fixed: (Array.isArray(fixedExpenses) && fixedExpenses.length > 0) || (Array.isArray(fixedIncomes) && fixedIncomes.length > 0),
+      resetDay: (Number(resetDay) !== 1) || (resetEnabled === false) || resetSaved,
+      botPhone: Array.isArray(userPhones) && userPhones.length > 0,
+      bankImport: impDone,
+      importReminder: impRemDone,
+      notifications: notifDone,
+      categories: hasBudgetOrCustomCat,
+      event: hasEvent,
+      displayPrefs: hasDisplayPrefs,
+      invite: hasInvited
+    };
+  };
   window._mntaCats = function(){ return userCategories; }; /* safe-spend: קריאה בלבד מהזיכרון */
   window._fixedParts = function(){ return {inc: fixedIncomes.reduce(function(a,i){ return a+Number(i.amount||0); },0), exp: calcFixedExp()}; };
   window._fixedNet = function(){ return fixedIncomes.reduce(function(a,i){ return a+Number(i.amount||0); },0) - calcFixedExp(); };
@@ -10304,7 +10661,7 @@ window.deletePhoneIdx = function(i) {
     el.classList.remove('hidden');
   }
 
-  function renderAll(){ renderStats(); renderTx(); renderCategoriesList2(); renderDashBudgetAlerts();
+  function renderAll(){ renderStats(); renderTx(); renderCategoriesList2(); renderDashBudgetAlerts(); if(window._mntaSetupChecklist) window._mntaSetupChecklist.render();
     /* אם תרשימים פתוחים — עדכן גם אותם */
     if(document.getElementById('view-charts') && !document.getElementById('view-charts').classList.contains('hidden')) renderCharts();
   }
@@ -11934,7 +12291,7 @@ window.deletePhoneIdx = function(i) {
   window._saveResetDay = function(day, callback){
     resetDay = day;
     renderAll();
-    db.collection('users').doc(uid).set({resetDay: day}, {merge: true})
+    (function(){ try{ localStorage.setItem('mnta_reset_day_set','1'); }catch(e){} return db.collection('users').doc(uid).set({resetDay: day}, {merge: true}); })()
       .then(function(){ if(callback) callback(); })
       .catch(function(){ toast('שגיאה בשמירת יום האיפוס', 'error'); });
   };
@@ -12016,11 +12373,22 @@ window.deletePhoneIdx = function(i) {
   /* ══════════════════════════════════════════════════
      CURRENCY PICKER SHEET
   ══════════════════════════════════════════════════ */
+  function _refreshOpenCurrencySheet(){
+    var ov = document.getElementById('_cur-overlay');
+    if(!ov) return;
+    var sub = document.getElementById('_cur-fx-subtitle');
+    if(sub) sub.textContent = _fxHeaderSummary();
+    _currencyList.forEach(function(c){
+      var el = ov.querySelector('[data-fx-code="' + c.code + '"]');
+      if(el) el.textContent = _formatCurrencyRateLabel(c);
+    });
+  }
+
   function _openCurrencySheet(opts){
     opts = opts || {};
     var ex = document.getElementById('_cur-overlay');
     if(ex) ex.remove();
-    _fetchLiveRates();
+    _fetchLiveRates(true);
 
     var sheet = document.createElement('div');
     sheet.id  = '_cur-overlay';
@@ -12036,9 +12404,7 @@ window.deletePhoneIdx = function(i) {
     var _curIsDark = !document.body.classList.contains('theme-light');
     var rows = _currencyList.map(function(c){
       var isActive = c.code === _currency.code;
-      var rateDisp = c.code === 'ILS'
-        ? 'מטבע הבסיס'
-        : ('₪1 = ' + c.symbol + (c.rate >= 1 ? c.rate.toFixed(2) : c.rate.toFixed(3)));
+      var rateDisp = _formatCurrencyRateLabel(c);
       var accentCol = _curIsDark ? '#00E5FF' : '#4F46E5';
       var nameCol    = isActive ? accentCol : (_curIsDark ? 'rgba(255,255,255,0.82)' : 'rgba(17,19,45,0.82)');
       var rateCol    = _curIsDark ? 'rgba(255,255,255,0.32)' : 'rgba(17,19,45,0.40)';
@@ -12061,7 +12427,7 @@ window.deletePhoneIdx = function(i) {
               'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">',
               c.name,
             "</div>",
-            '<div style="font-size:10px;color:'+rateCol+';margin-top:1px;font-family:\'JetBrains Mono\',monospace;">',
+            '<div data-fx-code="'+c.code+'" style="font-size:10.5px;color:'+rateCol+';margin-top:2px;font-family:\'JetBrains Mono\',monospace;direction:ltr;text-align:right;">',
               rateDisp,
             "</div>",
           "</div>",
@@ -12116,7 +12482,7 @@ window.deletePhoneIdx = function(i) {
           '<div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid '+borderCol+';">',
             '<div>',
               '<div style="font-family:\'Syne\',sans-serif;font-size:18px;font-weight:900;color:'+titleCol+';letter-spacing:-.3px;">בחר מטבע</div>',
-              '<div style="font-size:11.5px;color:'+subCol+';margin-top:3px;font-weight:600;">שערים חיים • '+_currencyList.length+' מטבעות</div>',
+              '<div id="_cur-fx-subtitle" style="font-size:11.5px;color:'+subCol+';margin-top:3px;font-weight:700;">'+_fxHeaderSummary()+'</div>',
             '</div>',
             '<button id="_cur-close" style="width:34px;height:34px;border-radius:11px;border:1px solid '+closeBdr+';background:'+closeBg+';color:'+closeCol+';cursor:pointer;font-size:16px;flex-shrink:0;line-height:1;display:flex;align-items:center;justify-content:center;font-weight:700;-webkit-tap-highlight-color:transparent;">✕</button>',
           '</div>',
@@ -20116,6 +20482,320 @@ window.mntaOnBack = function () {
   if (btn) { btn.click(); return true; }
   return false;                                 // no close button found → the app handles Back
 };
+</script>
+
+<!-- ✦ MNTA+ Setup Checklist Controller V2 ("מה נשאר לעשות") ✦ -->
+<script id="mnta-setup-checklist-js">
+(function(){
+  'use strict';
+  var MANUAL_KEY = 'mnta_setup_manual_v1';
+  var RING_CIRC = 100.53; /* 2 * Math.PI * 16 */
+
+  function getManual(){
+    try { return JSON.parse(localStorage.getItem(MANUAL_KEY) || '{}') || {}; } catch(e){ return {}; }
+  }
+  function setManual(id, val){
+    var m = getManual();
+    if(val) m[id] = true; else delete m[id];
+    try { localStorage.setItem(MANUAL_KEY, JSON.stringify(m)); } catch(e){}
+    renderBar();
+    renderSheetItems();
+  }
+
+  function scrollToSettingsEl(elId){
+    closeSheet();
+    if(typeof window.switchView === 'function') window.switchView('settings');
+    setTimeout(function(){
+      var el = document.getElementById(elId);
+      if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 140);
+  }
+
+  var ICONS = {
+    fixed: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+    resetDay: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    botPhone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+    bankImport: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+    notifications: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+    categories: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
+    importReminder: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 14.5 14.5"/><path d="M5 3L2 6"/><path d="M22 6l-3-3"/></svg>',
+    event: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    displayPrefs: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    invite: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+    check: '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    arrowLeft: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+    close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
+  };
+
+  var ITEMS = [
+    {
+      id: 'fixed',
+      tone: 'msu-ico-cyan',
+      title: 'הכנסות והוצאות קבועות',
+      sub: 'משכורת, שכירות ומנויים שמתעדכנים אוטומטית כל חודש',
+      cta: 'הגדר',
+      action: function(){ scrollToSettingsEl('settings-fixed-section'); }
+    },
+    {
+      id: 'notifications',
+      tone: 'msu-ico-amber',
+      title: 'אישור התראות ותזכורות',
+      sub: 'קבל תזכורת חכמה לפני סוף החודש וביום האיפוס',
+      cta: 'הפעל',
+      action: function(){
+        if(window._mntaReminders && typeof window._mntaReminders.enable === 'function'){
+          closeSheet();
+          Promise.resolve(window._mntaReminders.enable()).then(function(){ renderBar(); });
+        } else {
+          scrollToSettingsEl('reset-day-card');
+        }
+      }
+    },
+    {
+      id: 'botPhone',
+      tone: 'msu-ico-emerald',
+      title: 'חיבור לבוט הוואטסאפ',
+      sub: 'שולחים הוצאה בהודעה קצרה והיא נרשמת אוטומטית',
+      cta: 'חבר בוט',
+      action: function(){ scrollToSettingsEl('settings-phones-section'); }
+    },
+    {
+      id: 'bankImport',
+      tone: 'msu-ico-blue',
+      title: 'ייבוא והשוואה מול הבנק',
+      sub: 'העלה קובץ מהבנק או האשראי וגלה מה שכחת לרשום',
+      cta: 'ייבא',
+      action: function(){
+        closeSheet();
+        setTimeout(function(){
+          if(typeof window.mntaOpenImport === 'function') window.mntaOpenImport();
+        }, 160);
+      }
+    },
+    {
+      id: 'resetDay',
+      tone: 'msu-ico-violet',
+      title: 'הגדרת יום איפוס חודשי',
+      sub: 'בחר באיזה יום בחודש החשבון מתאפס (למשל יום המשכורת)',
+      cta: 'בחר יום',
+      action: function(){ scrollToSettingsEl('reset-day-card'); }
+    },
+    {
+      id: 'categories',
+      tone: 'msu-ico-teal',
+      title: 'קטגוריות ותקציב אישי',
+      sub: 'התאם קטגוריות ותקרות חודשיות עם התראות חריגה',
+      cta: 'לקטגוריות',
+      action: function(){
+        closeSheet();
+        if(typeof window.switchView === 'function') window.switchView('categories');
+      }
+    },
+    {
+      id: 'importReminder',
+      tone: 'msu-ico-indigo',
+      title: 'תזכורת חודשית לייבוא מהבנק',
+      sub: 'הפעל תזכורת אוטומטית פעם בחודש להשוואת תנועות',
+      cta: 'הפעל',
+      action: function(){
+        closeSheet();
+        setTimeout(function(){
+          if(typeof window.mntaOpenImport === 'function') window.mntaOpenImport();
+        }, 160);
+      }
+    },
+    {
+      id: 'event',
+      tone: 'msu-ico-pink',
+      title: 'יצירת אירוע ייעודי',
+      sub: 'תקציב נפרד ומסודר לחג, שמחה או חופשה משפחתית',
+      cta: 'צור אירוע',
+      action: function(){
+        closeSheet();
+        setTimeout(function(){
+          if(typeof window.openEvSheet === 'function') window.openEvSheet();
+        }, 160);
+      }
+    },
+    {
+      id: 'displayPrefs',
+      tone: 'msu-ico-sky',
+      title: 'התאמת מטבע ותצוגה',
+      sub: 'בחר מטבע עם שער חי (₪/$) ומצב תצוגה כהה או בהיר',
+      cta: 'התאם',
+      action: function(){
+        try { localStorage.setItem('mnta_prefs_seen', '1'); } catch(e){}
+        closeSheet();
+        renderBar();
+        setTimeout(function(){
+          if(typeof window._openCurrencySheet === 'function') window._openCurrencySheet();
+        }, 160);
+      }
+    },
+    {
+      id: 'invite',
+      tone: 'msu-ico-rose',
+      title: 'הזמנת חבר למנטה+',
+      sub: 'שתף חבר וקבל הארכה לבוט הוואטסאפ של שניכם',
+      cta: 'הזמן',
+      action: function(){
+        try { localStorage.setItem('mnta_setup_invited', '1'); } catch(e){}
+        closeSheet();
+        renderBar();
+        setTimeout(function(){
+          if(typeof window.openInviteFriends === 'function') window.openInviteFriends();
+          else if(typeof window.shareApp === 'function') window.shareApp('checklist');
+        }, 160);
+      }
+    }
+  ];
+
+  function compute(){
+    var st = (typeof window._mntaSetupState === 'function') ? window._mntaSetupState() : {};
+    var manual = getManual();
+    var list = ITEMS.map(function(it){
+      var autoDone = !!st[it.id];
+      var manualDone = !!manual[it.id];
+      return {
+        id: it.id,
+        tone: it.tone,
+        title: it.title,
+        sub: it.sub,
+        cta: it.cta,
+        action: it.action,
+        autoDone: autoDone,
+        manualDone: manualDone,
+        done: autoDone || manualDone
+      };
+    });
+    var doneCount = list.filter(function(x){ return x.done; }).length;
+    var nextPending = list.find(function(x){ return !x.done; }) || null;
+    return { items: list, doneCount: doneCount, total: list.length, nextPending: nextPending };
+  }
+
+  function renderBar(){
+    var wrap = document.getElementById('mnta-setup-bar-wrap');
+    if(!wrap) return;
+    var res = compute();
+    if(res.doneCount >= res.total){
+      wrap.classList.add('hidden');
+      return;
+    }
+    wrap.classList.remove('hidden');
+    var pct = res.doneCount / res.total;
+    var pill = document.getElementById('mnta-setup-pill');
+    var fill = document.getElementById('mnta-setup-fill');
+    var sub  = document.getElementById('mnta-setup-sub');
+    var ring = document.getElementById('mnta-setup-ring');
+    if(pill) pill.textContent = res.doneCount + ' מתוך ' + res.total;
+    if(fill) fill.style.width = Math.round(pct * 100) + '%';
+    if(ring) ring.style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
+    if(sub && res.nextPending) sub.textContent = 'הבא בתור: ' + res.nextPending.title;
+  }
+
+  function renderSheetItems(){
+    var ov = document.getElementById('mnta-setup-overlay');
+    if(!ov) return;
+    var res = compute();
+    var lbl = ov.querySelector('#msu-prog-lbl');
+    var fill = ov.querySelector('#msu-sheet-fill');
+    var listEl = ov.querySelector('#msu-list');
+    if(lbl) lbl.textContent = res.doneCount + ' מתוך ' + res.total + ' הושלמו';
+    if(fill) fill.style.width = Math.round((res.doneCount / res.total) * 100) + '%';
+    if(!listEl) return;
+
+    listEl.innerHTML = res.items.map(function(it){
+      var statusHtml = it.done
+        ? '<div class="msu-done-badge" aria-label="בוצע">' + ICONS.check + '</div>'
+        : '<span class="msu-go-badge">' + it.cta + ICONS.arrowLeft + '</span>';
+      var skipHtml = it.autoDone
+        ? ''
+        : ('<button type="button" class="msu-skip-btn" data-msu-skip="' + it.id + '">' +
+            (it.manualDone ? 'בטל סימון' : 'כבר מכיר') +
+          '</button>');
+      return '<div class="msu-item' + (it.done ? ' done' : '') + '">' +
+        '<button type="button" class="msu-item-main" data-msu-go="' + it.id + '">' +
+          '<div class="msu-item-ico ' + it.tone + '">' + (ICONS[it.id] || '') + '</div>' +
+          '<div class="msu-item-txt">' +
+            '<div class="msu-item-t">' + it.title + '</div>' +
+            '<div class="msu-item-s">' + it.sub + '</div>' +
+          '</div>' +
+        '</button>' +
+        '<div class="msu-item-act">' +
+          '<div style="cursor:pointer" data-msu-go="' + it.id + '">' + statusHtml + '</div>' +
+          skipHtml +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function closeSheet(){
+    var ov = document.getElementById('mnta-setup-overlay');
+    if(!ov) return;
+    ov.classList.remove('open');
+    setTimeout(function(){ if(ov.parentNode) ov.remove(); }, 280);
+  }
+
+  function openSheet(){
+    var ex = document.getElementById('mnta-setup-overlay');
+    if(ex) ex.remove();
+    var ov = document.createElement('div');
+    ov.id = 'mnta-setup-overlay';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML =
+      '<div class="msu-sheet">' +
+        '<div class="msu-head">' +
+          '<div class="msu-drag"></div>' +
+          '<div class="msu-hrow">' +
+            '<div>' +
+              '<div class="msu-htitle">מה נשאר לעשות</div>' +
+              '<div class="msu-hsub">צעדים קצרים להתנהלות מדויקת יותר במנטה+</div>' +
+            '</div>' +
+            '<button type="button" class="msu-x" id="msu-close" aria-label="סגירה">' + ICONS.close + '</button>' +
+          '</div>' +
+          '<div class="msu-prog-row">' +
+            '<div class="msu-track" style="flex:1"><div id="msu-sheet-fill" class="msu-fill" style="width:0%"></div></div>' +
+            '<span id="msu-prog-lbl" class="msu-prog-lbl"></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="msu-list" id="msu-list"></div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    renderSheetItems();
+    requestAnimationFrame(function(){ ov.classList.add('open'); });
+
+    ov.addEventListener('click', function(e){
+      if(e.target === ov || e.target.closest('#msu-close')){ closeSheet(); return; }
+      var skipBtn = e.target.closest('[data-msu-skip]');
+      if(skipBtn){
+        var sid = skipBtn.getAttribute('data-msu-skip');
+        var cur = getManual();
+        setManual(sid, !cur[sid]);
+        return;
+      }
+      var goEl = e.target.closest('[data-msu-go]');
+      if(goEl){
+        var gid = goEl.getAttribute('data-msu-go');
+        var item = ITEMS.find(function(x){ return x.id === gid; });
+        if(item && item.action) item.action();
+      }
+    });
+  }
+
+  window._mntaSetupChecklist = {
+    render: renderBar,
+    open: openSheet,
+    close: closeSheet,
+    compute: compute
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', renderBar);
+  } else {
+    renderBar();
+  }
+})();
 </script>
 </body>
 </html>
